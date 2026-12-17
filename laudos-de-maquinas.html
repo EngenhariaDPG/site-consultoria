@@ -76,6 +76,13 @@
       </div>
     </section>
 
+
+    <div class="confianca"><div class="caixa"><ul>
+      <li><strong>Direto com o engenheiro</strong>Sem intermediário</li>
+      <li><strong>CREA-MG 142398574-5</strong>Registro que você pode consultar</li>
+      <li><strong>ART registrada</strong>Responsável identificado</li>
+      <li><strong>Proposta por escrito</strong>Escopo, prazo e valor definidos</li>
+    </ul></div></div>
     <!-- ===================== ESCOPO ===================== -->
     <section class="secao" id="escopo">
       <div class="caixa">
@@ -99,6 +106,15 @@
       </div>
     </section>
 
+
+    <section class="faixa-envio">
+      <div class="caixa">
+        <div><h2>Para receber a proposta, mande</h2><p>Não tem tudo? Mande o que tiver.</p></div>
+        <ul><li>Quantidade e tipo de máquinas</li><li>Fotos e dados da placa</li><li>Para quem é o laudo</li><li>Endereço e horário para a visita</li></ul>
+        <a class="botao" href="https://wa.me/5532999042269" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </section>
+    
     <!-- ===================== NORMAS ===================== -->
     <section class="secao secao--escura" id="normas">
       <div class="caixa">
@@ -130,6 +146,19 @@
       </div>
     </section>
 
+    <section class="secao" id="duvidas">
+      <div class="caixa duvidas">
+        <h2 class="revela">Dúvidas frequentes</h2>
+        <div>
+          <details><summary>O laudo pode sair com não conformidades?</summary><p>Pode. O laudo descreve o que foi encontrado. Se houver desvio, ele vem com a correção recomendada, e a conformidade só é atestada quando os requisitos estiverem atendidos.</p></details>
+          <details><summary>O laudo vem com ART?</summary><p>Sim. A ART registra no CREA quem é o responsável pelo serviço.</p></details>
+          <details><summary>Dá para fazer só por fotos?</summary><p>As fotos servem para o orçamento. Para concluir o laudo é preciso inspecionar a máquina.</p></details>
+          <p class="duvidas-fim">Ficou outra dúvida? <a class="elo" href="https://wa.me/5532999042269" target="_blank" rel="noopener">Pergunte ao engenheiro</a></p>
+        </div>
+      </div>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O laudo pode sair com não conformidades?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. O laudo descreve o que foi encontrado. Se houver desvio, ele vem com a correção recomendada, e a conformidade só é atestada quando os requisitos estiverem atendidos."}}, {"@type": "Question", "name": "O laudo vem com ART?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A ART registra no CREA quem é o responsável pelo serviço."}}, {"@type": "Question", "name": "Dá para fazer só por fotos?", "acceptedAnswer": {"@type": "Answer", "text": "As fotos servem para o orçamento. Para concluir o laudo é preciso inspecionar a máquina."}}]}</script>
+    </section>
+    
     <!-- ===================== CONTATO ===================== -->
     <section class="secao secao--escura" id="contato">
       <div class="caixa">
@@ -143,7 +172,7 @@
           <!-- Monta a mensagem e abre o WhatsApp; nada é enviado a servidor (ver script.js) -->
           <form class="formulario" id="formulario-contato" data-saudacao="Olá! Vim pelo site da DPG e gostaria de uma proposta.">
             <label>Seu nome<input name="nome" autocomplete="name" required></label>
-            <label>Empresa<input name="empresa" autocomplete="organization"></label>
+            <label>Empresa (opcional)<input name="empresa" autocomplete="organization"></label>
             <label>Cidade / UF<input name="cidade" autocomplete="address-level2" required></label>
             <label>Serviço
               <select name="servico" required>
@@ -195,6 +224,11 @@
     </div>
   </footer>
 
+
+  <div class="contato-rapido" data-assunto="Laudos de máquinas">
+    <a class="cr-zap" href="https://wa.me/5532999042269" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg><span class="so-largo">Falar no&nbsp;</span>WhatsApp</a>
+    <a class="cr-form" href="#contato">Pedir proposta</a>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

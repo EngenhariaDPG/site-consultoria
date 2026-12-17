@@ -11,7 +11,7 @@ O que faz:
      <!-- AUTO:nome --> e <!-- /AUTO:nome --> : menu, abas, rodapé, carrossel, lista de serviços e formulário
   4. reescreve o sitemap.xml
 """
-import re
+import json
 import sys
 from pathlib import Path
 
@@ -19,7 +19,7 @@ import gerar_hvac
 import gerar_pranchas
 import gerar_rigging
 import gerar_servicos
-from conteudo import EMPRESAS, NORMAS, REALIZADOS, SERVICOS, TITULO_EMPRESAS
+from conteudo import DUVIDAS_GERAIS, EMPRESAS, NORMAS, REALIZADOS, SERVICOS, SITUACOES, TITULO_EMPRESAS
 
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://engenhariadpg.github.io/site-consultoria/"
@@ -43,7 +43,7 @@ def menu(r, atual):
     itens = ((ini + "#servicos", "Serviços"), (r + "servicos-realizados.html", "Serviços realizados"), (ini + "#normas", "Normas"),
              (ini + "#sobre", "Responsável técnico"), (r + "blog/index.html", "Caderno técnico"))
     s = "".join('        <a href="%s"%s>%s</a>\n' % (h, ' aria-current="page"' if h.endswith(atual) and atual != "index.html" else "", t) for h, t in itens)
-    contato = "#contato" if atual not in ("servicos-realizados.html",) and r == "" else r + "index.html#contato"
+    contato = "#contato" if atual not in ("servicos-realizados.html", "404.html") and r == "" else r + "index.html#contato"
     return '\n%s        <a class="botao" href="%s">Pedir proposta</a>\n      ' % (s, contato)
 
 
@@ -74,6 +74,74 @@ def opcoes(escolhida=""):
     return ('\n                <option value="">Selecione</option>\n                <optgroup label="Mecânica e segurança">\n' + "".join(map(op, mec))
             + '                </optgroup>\n                <optgroup label="Climatização e HVAC">\n' + "".join(map(op, hvac))
             + '                </optgroup>\n                <option>Outra demanda</option>\n              ')
+
+
+def contato_rapido(atual):
+    """Barra fixa (celular) ou botão flutuante (computador). O script.js decide quando aparece e
+    completa a mensagem do WhatsApp com o serviço da página (data-assunto)."""
+    v = next((v for v in SERVICOS if v["arquivo"] == atual), None)
+    alvo = "#contato" if v or atual == "index.html" else None
+    return '''
+  <div class="contato-rapido" data-assunto="%s">
+    <a class="cr-zap" href="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg><span class="so-largo">Falar no&nbsp;</span>WhatsApp</a>%s
+  </div>
+  ''' % (v["nome"] if v else "", ZAP, '\n    <a class="cr-form" href="%s">Pedir proposta</a>' % alvo if alvo else "")
+
+
+def confianca():
+    """Quatro fatos que respondem "posso confiar?" logo abaixo da capa."""
+    return '''
+    <div class="confianca"><div class="caixa"><ul>
+      <li><strong>Direto com o engenheiro</strong>Sem intermediário</li>
+      <li><strong>CREA-MG 142398574-5</strong>Registro que você pode consultar</li>
+      <li><strong>ART registrada</strong>Responsável identificado</li>
+      <li><strong>Proposta por escrito</strong>Escopo, prazo e valor definidos</li>
+    </ul></div></div>'''
+
+
+def duvidas(lista, titulo="Dúvidas frequentes"):
+    """Perguntas em <details> + dados estruturados (FAQPage) para os buscadores."""
+    dados = {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": p, "acceptedAnswer": {"@type": "Answer", "text": r}} for p, r in lista]}
+    return '''
+    <section class="secao" id="duvidas">
+      <div class="caixa duvidas">
+        <h2 class="revela">%s</h2>
+        <div>%s
+          <p class="duvidas-fim">Ficou outra dúvida? <a class="elo" href="%s" target="_blank" rel="noopener">Pergunte ao engenheiro</a></p>
+        </div>
+      </div>
+      <script type="application/ld+json">%s</script>
+    </section>
+    ''' % (titulo, "".join("\n          <details><summary>%s</summary><p>%s</p></details>" % q for q in lista), ZAP, json.dumps(dados, ensure_ascii=False))
+
+
+def faixa_envio(v):
+    """Chamada no meio da página: diz o que mandar, para a pessoa não travar no "não sei o que falar"."""
+    return '''
+    <section class="faixa-envio">
+      <div class="caixa">
+        <div><h2>Para receber a proposta, mande</h2><p>Não tem tudo? Mande o que tiver.</p></div>
+        <ul>%s</ul>
+        <a class="botao" href="%s" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </section>
+    ''' % ("".join("<li>%s</li>" % e for e in v["envie"]), ZAP)
+
+
+def situacoes():
+    """Atalhos da home pelo problema do visitante."""
+    s = "".join('\n          <li><a href="%s">%s</a></li>' % (a, t) for t, a in SITUACOES)
+    return '''
+    <section class="secao secao--apoio" id="situacao">
+      <div class="caixa">
+        <div class="topo-secao revela"><h2>Qual é a sua situação?</h2><p>Escolha a frase mais parecida com o seu caso e veja o que resolve.</p></div>
+        <ul class="situacoes">%s
+          <li class="situacao-zap"><a href="%s" target="_blank" rel="noopener">Não sei o que preciso, quero perguntar</a></li>
+        </ul>
+      </div>
+    </section>
+    ''' % (s, ZAP)
 
 
 def figura_capa(v):
@@ -205,10 +273,10 @@ def pagina(arquivo, titulo, desc, miolo):
     </div>
   </footer>
 
-  <script src="script.js"></script>
+{rapido}<script src="script.js"></script>
 </body>
 </html>
-'''.format(titulo=titulo, desc=desc, URL=URL, arquivo=arquivo, menu=menu("", arquivo), abas=abas("", arquivo), rodape=carimbo_rodape(""), miolo=miolo)
+'''.format(rapido=contato_rapido(arquivo), titulo=titulo, desc=desc, URL=URL, arquivo=arquivo, menu=menu("", arquivo), abas=abas("", arquivo), rodape=carimbo_rodape(""), miolo=miolo)
 
 
 def pagina_servico(v):
@@ -254,6 +322,7 @@ def pagina_servico(v):
       </div>
     </section>
 
+%s
     <!-- ===================== ESCOPO ===================== -->
     <section class="secao" id="escopo">
       <div class="caixa">
@@ -273,6 +342,7 @@ def pagina_servico(v):
       </div>
     </section>
 
+%s
     <!-- ===================== NORMAS ===================== -->
     <section class="secao secao--escura" id="normas">
       <div class="caixa">
@@ -294,7 +364,7 @@ def pagina_servico(v):
         </ol>%s
       </div>
     </section>
-%s
+%s%s
     <!-- ===================== CONTATO ===================== -->
     <section class="secao secao--escura" id="contato">
       <div class="caixa">
@@ -308,7 +378,7 @@ def pagina_servico(v):
           <!-- Monta a mensagem e abre o WhatsApp; nada é enviado a servidor (ver script.js) -->
           <form class="formulario" id="formulario-contato" data-saudacao="Olá! Vim pelo site da DPG e gostaria de uma proposta.">
             <label>Seu nome<input name="nome" autocomplete="name" required></label>
-            <label>Empresa<input name="empresa" autocomplete="organization"></label>
+            <label>Empresa (opcional)<input name="empresa" autocomplete="organization"></label>
             <label>Cidade / UF<input name="cidade" autocomplete="address-level2" required></label>
             <label>Serviço
               <select name="servico" required>%s</select>
@@ -320,7 +390,7 @@ def pagina_servico(v):
           </form>
         </div>
       </div>
-    </section>''' % (" capa--escura" if v["escuro"] else "", v["nome"], v["titulo"], v["texto"], figura_capa(v), itens, quando, entrega, fig, normas, etapas, art, sec_obras, ZAP, opcoes(v["opcao"])))
+    </section>''' % (" capa--escura" if v["escuro"] else "", v["nome"], v["titulo"], v["texto"], figura_capa(v), confianca(), itens, quando, entrega, fig, faixa_envio(v), normas, etapas, art, sec_obras, duvidas(v["duvidas"]), ZAP, opcoes(v["opcao"])))
 
 
 def pagina_realizados():
@@ -368,13 +438,26 @@ def main():
             (RAIZ / v["arquivo"]).write_text(pagina_servico(v), encoding="utf-8")
     (RAIZ / "servicos-realizados.html").write_text(pagina_realizados(), encoding="utf-8")
 
+    # Página de erro: caminhos absolutos, porque o GitHub a mostra em qualquer endereço do site
+    erro = pagina("404.html", "Página não encontrada", "Página não encontrada.", '''
+    <section class="capa-interna"><div class="caixa">
+      <h1>Essa página não existe mais</h1>
+      <p>O endereço pode ter mudado. Escolha abaixo o que você procura.</p>
+    </div></section>''' + situacoes())
+    (RAIZ / "404.html").write_text(erro.replace("<head>\n", '<head>\n  <base href="%s">\n  <meta name="robots" content="noindex">\n' % URL, 1).replace('href="#conteudo"', 'href="404.html#conteudo"'), encoding="utf-8")
+
     manuais = [RAIZ / "index.html", RAIZ / "climatizacao.html", RAIZ / "blog/index.html"] + sorted((RAIZ / "blog/artigos").glob("*.html"))
     for p in manuais:
         r = "../" * (len(p.relative_to(RAIZ).parts) - 1)
         html = p.read_text(encoding="utf-8")
         atual = str(p.relative_to(RAIZ))
         html = trocar(html, "menu", menu(r, atual)); html = trocar(html, "abas", abas(r, atual)); html = trocar(html, "rodape", carimbo_rodape(r))
-        if p.name == "index.html" and not r:
+        html = trocar(html, "rapido", contato_rapido(atual))
+        if atual == "climatizacao.html":
+            v = next(v for v in SERVICOS if v["arquivo"] == atual)
+            html = trocar(html, "confianca", confianca()); html = trocar(html, "envio", faixa_envio(v)); html = trocar(html, "duvidas", duvidas(v["duvidas"]))
+        if atual == "index.html":
+            html = trocar(html, "confianca", confianca()); html = trocar(html, "situacoes", situacoes()); html = trocar(html, "duvidas", duvidas(DUVIDAS_GERAIS))
             html = trocar(html, "carrossel", carrossel()); html = trocar(html, "servicos", lista_servicos())
             html = trocar(html, "realizados", realizados_home()); html = trocar(html, "opcoes", opcoes()); html = trocar(html, "empresas", empresas())
         p.write_text(html, encoding="utf-8")

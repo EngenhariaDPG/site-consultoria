@@ -10,6 +10,7 @@
      6. Formulário -> mensagem no WhatsApp
      7. Carrossel de serviços (home)
      8. Filtro de serviços realizados
+     9. Contato rápido (botão flutuante) e mensagem pronta do WhatsApp
    ========================================================================== */
 (function () {
   "use strict";
@@ -248,6 +249,30 @@
       });
     });
   });
+
+  /* 9. Contato rápido ------------------------------------------------------ */
+  var rapido = document.querySelector(".contato-rapido");
+  if (rapido) {
+    // Todo link de WhatsApp da página já abre com a mensagem começada.
+    var assunto = rapido.dataset.assunto;
+    var texto = "Olá! Vim pelo site da DPG" + (assunto ? " e quero falar sobre: " + assunto + "." : " e quero tirar uma dúvida.");
+    document.querySelectorAll('a[href="https://wa.me/' + WHATSAPP + '"]').forEach(function (link) {
+      link.href += "?text=" + encodeURIComponent(texto);
+    });
+    // Aparece depois da capa e some quando o formulário ou o rodapé estão na tela (para não cobrir nada).
+    var capa = document.querySelector(".carrossel, .capa, .capa-interna");
+    var fins = document.querySelectorAll("#contato, .rodape");
+    var mostrar = function () {
+      var passou = !capa || capa.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+      var noFim = Array.prototype.some.call(fins, function (f) {
+        var c = f.getBoundingClientRect(); return c.top < window.innerHeight - 80 && c.bottom > 0;
+      });
+      rapido.classList.toggle("visivel", passou && !noFim);
+    };
+    window.addEventListener("scroll", mostrar, { passive: true });
+    window.addEventListener("resize", mostrar);
+    mostrar();
+  }
 
   /* Ano corrente no rodapé */
   var ano = document.getElementById("ano");

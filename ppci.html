@@ -77,6 +77,13 @@
       </div>
     </section>
 
+
+    <div class="confianca"><div class="caixa"><ul>
+      <li><strong>Direto com o engenheiro</strong>Sem intermediário</li>
+      <li><strong>CREA-MG 142398574-5</strong>Registro que você pode consultar</li>
+      <li><strong>ART registrada</strong>Responsável identificado</li>
+      <li><strong>Proposta por escrito</strong>Escopo, prazo e valor definidos</li>
+    </ul></div></div>
     <!-- ===================== ESCOPO ===================== -->
     <section class="secao" id="escopo">
       <div class="caixa">
@@ -110,6 +117,15 @@
       </div>
     </section>
 
+
+    <section class="faixa-envio">
+      <div class="caixa">
+        <div><h2>Para receber a proposta, mande</h2><p>Não tem tudo? Mande o que tiver.</p></div>
+        <ul><li>Uso e área do imóvel</li><li>Planta de arquitetura, se houver</li><li>AVCB ou projeto anterior</li><li>Notificação do Corpo de Bombeiros, se houver</li></ul>
+        <a class="botao" href="https://wa.me/5532999042269" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </section>
+    
     <!-- ===================== NORMAS ===================== -->
     <section class="secao secao--escura" id="normas">
       <div class="caixa">
@@ -143,6 +159,19 @@
       </div>
     </section>
 
+    <section class="secao" id="duvidas">
+      <div class="caixa duvidas">
+        <h2 class="revela">Dúvidas frequentes</h2>
+        <div>
+          <details><summary>PPCI, PSCIP e AVCB são a mesma coisa?</summary><p>Não. PPCI é o nome mais comum do projeto contra incêndio, que em Minas Gerais se chama PSCIP. O AVCB é o documento que o Corpo de Bombeiros emite depois da vistoria.</p></details>
+          <details><summary>Todo imóvel precisa de projeto completo?</summary><p>Não. O tipo de processo depende do uso, da área, da altura e do risco da edificação. O enquadramento é a primeira coisa que se define.</p></details>
+          <details><summary>Em quanto tempo sai o AVCB?</summary><p>Depende do porte, das adequações no prédio e da análise do Corpo de Bombeiros. A proposta informa o prazo da parte que cabe à DPG.</p></details>
+          <p class="duvidas-fim">Ficou outra dúvida? <a class="elo" href="https://wa.me/5532999042269" target="_blank" rel="noopener">Pergunte ao engenheiro</a></p>
+        </div>
+      </div>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PPCI, PSCIP e AVCB são a mesma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. PPCI é o nome mais comum do projeto contra incêndio, que em Minas Gerais se chama PSCIP. O AVCB é o documento que o Corpo de Bombeiros emite depois da vistoria."}}, {"@type": "Question", "name": "Todo imóvel precisa de projeto completo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O tipo de processo depende do uso, da área, da altura e do risco da edificação. O enquadramento é a primeira coisa que se define."}}, {"@type": "Question", "name": "Em quanto tempo sai o AVCB?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do porte, das adequações no prédio e da análise do Corpo de Bombeiros. A proposta informa o prazo da parte que cabe à DPG."}}]}</script>
+    </section>
+    
     <!-- ===================== CONTATO ===================== -->
     <section class="secao secao--escura" id="contato">
       <div class="caixa">
@@ -156,7 +185,7 @@
           <!-- Monta a mensagem e abre o WhatsApp; nada é enviado a servidor (ver script.js) -->
           <form class="formulario" id="formulario-contato" data-saudacao="Olá! Vim pelo site da DPG e gostaria de uma proposta.">
             <label>Seu nome<input name="nome" autocomplete="name" required></label>
-            <label>Empresa<input name="empresa" autocomplete="organization"></label>
+            <label>Empresa (opcional)<input name="empresa" autocomplete="organization"></label>
             <label>Cidade / UF<input name="cidade" autocomplete="address-level2" required></label>
             <label>Serviço
               <select name="servico" required>
@@ -208,6 +237,11 @@
     </div>
   </footer>
 
+
+  <div class="contato-rapido" data-assunto="PPCI: projeto contra incêndio">
+    <a class="cr-zap" href="https://wa.me/5532999042269" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg><span class="so-largo">Falar no&nbsp;</span>WhatsApp</a>
+    <a class="cr-form" href="#contato">Pedir proposta</a>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

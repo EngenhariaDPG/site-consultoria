@@ -37,6 +37,8 @@ python3 ferramentas/gerar_paginas.py --previa   # idem, incluindo rascunhos (só
 
 **Novo serviço realizado:** coloque as fotos em `assets/realizados/` e acrescente um item em `REALIZADOS`. Só publique obra, cliente e foto com autorização.
 
+**Dúvidas frequentes, "o que mandar" e "Qual é a sua situação?"** também ficam em `conteudo.py` (`duvidas`, `envie`, `SITUACOES` e `DUVIDAS_GERAIS`).
+
 **Logo de empresa atendida:** coloque o arquivo oficial em `assets/empresas/` e informe o nome dele em `EMPRESAS`.
 
 Em `index.html`, `climatizacao.html` e `blog/`, o que está entre `<!-- AUTO:... -->` e `<!-- /AUTO:... -->` é reescrito pelo script; o resto é editado à mão.

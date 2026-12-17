@@ -43,6 +43,7 @@ NORMAS = {
 #   titulo, texto (capa) | resumo, tags (lista da home) | seo_titulo, seo_desc
 #   itens [(título, texto)] | quando [situações] | entrega [documentos] | normas [(chave de NORMAS, onde aparece)]
 #   figura (opcional): (função em gerar_pranchas.py, título, tipo, legenda, escura?)
+#   envie [o que o cliente deve ter em mãos] | duvidas [(pergunta, resposta)]
 #   artigo (opcional): (arquivo, assunto, título)
 SERVICOS = [
     {
@@ -65,6 +66,12 @@ SERVICOS = [
         "entrega": ["Elevação e planta cotadas", "Memorial de cálculo", "Sequência da operação", "ART registrada"],
         "normas": [("NR-11", "Operação e equipamentos de içamento"), ("NR-18", "Movimentação de cargas em obra"), ("ABNT NBR ISO 4309", "Condição dos cabos de aço"), ("ABNT NBR 8800", "Balancins, bases e suportes"), ("ASME B30.5 · B30.9", "Guindaste móvel e amarração")],
         "artigo": ("planejamento-icamento", "Rigging", "Planejamento de içamento: dados antes do plano"),
+        "envie": ["Peso e dimensões da carga", "Altura e distância até o ponto final", "Fotos do local e da rua", "Modelo do guindaste, se já estiver definido"],
+        "duvidas": [
+            ("Já contratei o guindaste. Ainda dá para fazer o plano?", "Dá. O plano é feito com a tabela de carga da máquina contratada. Se ela não atender ao raio ou ao peso, você fica sabendo antes do dia do içamento."),
+            ("Não sei o peso exato da carga. E agora?", "Comece com o que tiver: placa, manual, desenho ou dimensões e material. O peso pode ser calculado, e a incerteza entra como margem no plano."),
+            ("O plano serve para mais de um içamento?", "Serve quando carga, guindaste, posição e terreno são os mesmos. Se um deles mudar, o plano precisa ser revisado."),
+        ],
     },
     {
         "arquivo": "adequacao-de-maquinas.html", "aba": "Adequação NR-12", "nome": "Adequação de máquinas à NR-12", "opcao": "Adequação de máquina / NR-12",
@@ -87,6 +94,12 @@ SERVICOS = [
         "normas": [("NR-12", "Requisitos da máquina e da instalação"), ("ABNT NBR ISO 12100", "Apreciação de riscos"), ("ABNT NBR ISO 13849-1", "Circuito de segurança"), ("ABNT NBR ISO 13850", "Botões e cabos de emergência"), ("ABNT NBR ISO 14119", "Chaves das proteções móveis")],
         "figura": ("prensa", "Adequação de uma prensa", "Projeto de proteções", "Cortina de luz, proteções fixas, comando bimanual e emergência definidos pela apreciação de riscos.", False),
         "artigo": ("seguranca-de-maquinas", "NR-12", "Segurança de máquinas começa pelo contexto"),
+        "envie": ["Fotos da máquina por todos os lados", "Marca, modelo e ano, se houver placa", "O que a máquina produz e quem opera", "Notificação ou laudo anterior, se existir"],
+        "duvidas": [
+            ("Recebi uma notificação. O que faço primeiro?", "Separe o documento e veja o prazo que ele dá. Com a notificação e as fotos da máquina já dá para definir o escopo e a ordem das correções."),
+            ("A máquina precisa parar durante a adequação?", "O levantamento costuma ser feito com ela em uso. A parada fica para a instalação das proteções, que pode ser programada por etapas."),
+            ("Vale a pena adequar máquina antiga?", "Depende do custo das proteções frente ao valor e ao uso da máquina. A apreciação de riscos mostra isso antes de você gastar com fabricação."),
+        ],
     },
     {
         "arquivo": "projetos-de-maquinas.html", "aba": "Projetos de máquinas", "nome": "Projetos de máquinas e componentes", "opcao": "Projeto ou reprojeto mecânico",
@@ -108,6 +121,12 @@ SERVICOS = [
         "entrega": ["Conjunto e detalhamento", "Lista de materiais", "Memorial de cálculo", "ART do projeto"],
         "normas": [("ABNT NBR 8800", "Estruturas, bases e suportes"), ("ABNT NBR 8400", "Equipamentos de elevação"), ("ABNT NBR ISO 12100", "Segurança desde o projeto"), ("NR-12", "Requisitos para máquinas novas"), ("ISO 2768", "Desenhos de fabricação")],
         "figura": ("flange", "Desenho de fabricação", "Detalhamento em CAD", "Vistas, cortes, tolerâncias e notas para a peça sair certa da usinagem.", False),
+        "envie": ["O que a máquina ou a peça precisa fazer", "Carga, dimensões e espaço disponível", "Fotos, croqui ou a peça atual", "Quantidade a fabricar"],
+        "duvidas": [
+            ("Tenho só uma ideia ou um croqui. Serve?", "Serve. O projeto começa pela definição do que o equipamento precisa fazer, e o croqui já mostra espaço, carga e movimento."),
+            ("Posso fabricar em qualquer oficina?", "Sim. Os desenhos saem com cotas, materiais, tolerâncias e lista de peças, para você orçar com quem preferir."),
+            ("Dá para copiar uma peça que quebrou?", "Dá, por engenharia reversa. Antes de repetir a peça, vale entender por que ela quebrou, para não fabricar o mesmo problema."),
+        ],
     },
     {
         "arquivo": "laudos-de-maquinas.html", "aba": "Laudos de máquinas", "nome": "Laudos de máquinas", "opcao": "Laudo de máquina",
@@ -128,6 +147,12 @@ SERVICOS = [
         "entrega": ["Laudo com fotos", "Desvios por item da norma", "Recomendações priorizadas", "ART registrada"],
         "normas": [("NR-12", "Base do laudo de conformidade"), ("ABNT NBR ISO 12100", "Riscos identificados na inspeção"), ("ABNT NBR ISO 13849-1", "Circuitos de segurança"), ("ABNT NBR ISO 13850", "Teste das paradas de emergência")],
         "artigo": ("inspecao-tecnica", "Laudos", "O que organiza uma inspeção técnica?"),
+        "envie": ["Quantidade e tipo de máquinas", "Fotos e dados da placa", "Para quem é o laudo", "Endereço e horário para a visita"],
+        "duvidas": [
+            ("O laudo pode sair com não conformidades?", "Pode. O laudo descreve o que foi encontrado. Se houver desvio, ele vem com a correção recomendada, e a conformidade só é atestada quando os requisitos estiverem atendidos."),
+            ("O laudo vem com ART?", "Sim. A ART registra no CREA quem é o responsável pelo serviço."),
+            ("Dá para fazer só por fotos?", "As fotos servem para o orçamento. Para concluir o laudo é preciso inspecionar a máquina."),
+        ],
     },
     {
         "arquivo": "laudos-de-equipamentos.html", "aba": "Laudos de equipamentos", "nome": "Laudos de equipamentos", "opcao": "Laudo de equipamento (içamento, vaso de pressão)",
@@ -149,6 +174,12 @@ SERVICOS = [
         "entrega": ["Laudo com fotos", "Relatório de ensaio", "Plano de correções", "ART registrada"],
         "normas": [("NR-11", "Equipamentos de içamento e movimentação"), ("NR-13", "Vasos de pressão"), ("NR-18", "Equipamentos em canteiro de obras"), ("ABNT NBR 8400", "Estrutura e mecanismos"), ("ABNT NBR ISO 4309", "Descarte de cabos de aço"), ("ABNT NBR 16200", "Elevadores de cremalheira")],
         "artigo": ("inspecao-tecnica", "Laudos", "O que organiza uma inspeção técnica?"),
+        "envie": ["Tipo, marca e capacidade", "Fotos do equipamento e da placa", "Laudo ou prontuário anterior", "Local e data em que ele precisa estar liberado"],
+        "duvidas": [
+            ("De quanto em quanto tempo preciso inspecionar?", "Depende do tipo de equipamento, do uso e da norma aplicável. O laudo indica a data recomendada para a próxima inspeção."),
+            ("Meu equipamento não tem placa nem manual. Tem como regularizar?", "Em geral, sim: com levantamento de medidas, verificação por cálculo e ensaio. Se a estrutura não passar, o laudo aponta o reforço ou a nova capacidade."),
+            ("Precisa de carga de teste?", "Quando o ensaio de carga se aplica, sim. O peso e quem fornece a carga são combinados na proposta."),
+        ],
     },
     {
         "arquivo": "seguranca-do-trabalho.html", "aba": "Segurança do trabalho", "nome": "Engenharia para segurança do trabalho", "opcao": "Segurança do trabalho / linha de vida",
@@ -169,6 +200,12 @@ SERVICOS = [
         "quando": ["Há trabalho em telhado, fachada ou cobertura sem ponto de ancoragem", "A obra exige projeto e ART da linha de vida", "A licitação pede a documentação de máquinas e veículos", "O ponto existente não tem projeto nem identificação"],
         "entrega": ["Projeto cotado", "Memorial de cálculo", "Orientação de montagem e uso", "ART registrada"],
         "normas": [("NR-35", "Sistemas de ancoragem e trabalho em altura"), ("NR-18", "Canteiro de obras e andaimes suspensos"), ("ABNT NBR 16325", "Dispositivos de ancoragem"), ("ABNT NBR 16489", "Escolha do sistema e zona livre de queda"), ("ABNT NBR 8800", "Postes e suportes metálicos")],
+        "envie": ["Tipo de serviço em altura e quantas pessoas", "Altura e dimensões da área", "Fotos da cobertura, fachada ou estrutura", "Projeto estrutural, se houver"],
+        "duvidas": [
+            ("Posso prender o cinto em qualquer viga ou cano?", "Não. O ponto precisa suportar a força de uma queda, e isso só se sabe verificando a estrutura e a fixação."),
+            ("A linha de vida provisória também precisa de projeto?", "Ela recebe as mesmas forças de uma permanente. O projeto define vãos, cabo, fixação, número de pessoas e altura livre necessária."),
+            ("Vocês fazem a instalação?", "O escopo é definido em proposta. O projeto já sai com a orientação de montagem e uso para a equipe instaladora."),
+        ],
     },
     {
         "arquivo": "responsabilidade-tecnica.html", "aba": "RT", "nome": "Responsabilidade técnica (RT)", "opcao": "Responsabilidade técnica (RT)",
@@ -189,6 +226,12 @@ SERVICOS = [
         "quando": ["O CREA exige responsável técnico para a empresa", "O cliente só contrata com ART", "A frota cresceu e falta controle de inspeção", "A empresa quer entrar em licitações"],
         "entrega": ["ART de cargo ou função", "Plano de inspeções", "Relatório de cada visita", "ART por serviço, quando aplicável"],
         "normas": [("Lei 6.496/1977", "Base legal da ART"), ("Res. Confea 1.137", "Registro da responsabilidade"), ("NR-11", "Equipamentos de movimentação"), ("NR-18", "Equipamentos em obra"), ("ABNT NBR 16200", "Elevadores de cremalheira")],
+        "envie": ["Atividade da empresa (CNAE)", "Equipamentos ou serviços que oferece", "Cidade de atuação", "Exigência recebida do CREA ou do cliente"],
+        "duvidas": [
+            ("O que o RT faz no dia a dia?", "Acompanha a parte técnica da empresa: inspeções programadas, procedimentos, apontamento de manutenção e emissão das ARTs dos serviços."),
+            ("É só para assinar?", "Não. A responsabilidade é real, por isso a RT inclui visitas e acompanhamento. Assinatura sem acompanhamento expõe a empresa e o engenheiro."),
+            ("Ainda não tenho registro no CREA. Dá para começar?", "Dá. A indicação do responsável técnico faz parte do registro da empresa, e os documentos necessários são levantados no início."),
+        ],
     },
     {
         "arquivo": "ppci.html", "aba": "PPCI", "nome": "PPCI: projeto contra incêndio", "opcao": "PPCI / PSCIP (projeto contra incêndio)",
@@ -211,12 +254,24 @@ SERVICOS = [
         "entrega": ["Plantas do PSCIP", "Memoriais e cálculos", "Lista de adequações", "ART registrada"],
         "normas": [("Decreto MG 47.998/2020", "Base do processo no Estado"), ("IT 01 CBMMG", "Enquadramento e tramitação"), ("IT 08 CBMMG", "Rotas de fuga e saídas"), ("IT 16 CBMMG", "Extintores"), ("IT 17 CBMMG", "Rede de hidrantes"), ("ABNT NBR 10898", "Iluminação de emergência"), ("ABNT NBR 17240", "Detecção e alarme")],
         "figura": ("escada", "Pressurização de escada", "Proteção contra incêndio", "A escada fica livre de fumaça enquanto o prédio é evacuado.", True),
+        "envie": ["Uso e área do imóvel", "Planta de arquitetura, se houver", "AVCB ou projeto anterior", "Notificação do Corpo de Bombeiros, se houver"],
+        "duvidas": [
+            ("PPCI, PSCIP e AVCB são a mesma coisa?", "Não. PPCI é o nome mais comum do projeto contra incêndio, que em Minas Gerais se chama PSCIP. O AVCB é o documento que o Corpo de Bombeiros emite depois da vistoria."),
+            ("Todo imóvel precisa de projeto completo?", "Não. O tipo de processo depende do uso, da área, da altura e do risco da edificação. O enquadramento é a primeira coisa que se define."),
+            ("Em quanto tempo sai o AVCB?", "Depende do porte, das adequações no prédio e da análise do Corpo de Bombeiros. A proposta informa o prazo da parte que cabe à DPG."),
+        ],
     },
     # Climatização tem página própria, escrita à mão (climatizacao.html): aqui só entram abas, carrossel e lista.
     {
         "arquivo": "climatizacao.html", "aba": "Climatização", "nome": "Climatização e exaustão", "desenho": "planta", "escuro": True, "manual": True,
         "titulo": "O ar do prédio, resolvido antes da obra.",
         "texto": "Projetos de climatização, exaustão, água gelada, câmaras frias, redes de gases e PMOC, compatibilizados e com ART.",
+        "envie": ["Planta de arquitetura", "Uso dos ambientes e número de pessoas", "Fase da obra", "Sistema desejado, se já houver preferência"],
+        "duvidas": [
+            ("Em que fase devo contratar o projeto de climatização?", "Quanto antes, melhor: ainda na arquitetura, para reservar espaço para dutos, casa de máquinas e condensadoras sem quebrar nada depois."),
+            ("A DPG também instala?", "Não. A DPG projeta e documenta. Você recebe o projeto pronto para orçar com as instaladoras que preferir."),
+            ("Quem precisa de PMOC?", "Edifícios de uso público e coletivo com sistemas de climatização, conforme a Lei 13.589/2018."),
+        ],
     },
 ]
 
@@ -240,4 +295,26 @@ EMPRESAS = [
     ("JF Locação", "Locação de equipamentos", ""),
     ("Transmovimento", "Transporte e movimentação", ""),
     ("Rocha Equipamentos", "Movimentação e içamento", ""),
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+# "QUAL É A SUA SITUAÇÃO?" (home): o visitante escolhe pelo problema, não pelo nome do serviço.
+SITUACOES = [
+    ("Vou içar uma carga ou um equipamento", "plano-de-rigging.html"),
+    ("Fui notificado por causa de uma máquina", "adequacao-de-maquinas.html"),
+    ("Pediram o laudo de uma máquina", "laudos-de-maquinas.html"),
+    ("Meu munck, ponte rolante ou vaso precisa de laudo", "laudos-de-equipamentos.html"),
+    ("Minha equipe vai trabalhar em altura", "seguranca-do-trabalho.html"),
+    ("O CREA ou o cliente exige um responsável técnico", "responsabilidade-tecnica.html"),
+    ("O prédio precisa do AVCB", "ppci.html"),
+    ("Preciso projetar ou corrigir uma máquina ou peça", "projetos-de-maquinas.html"),
+    ("Preciso de projeto de ar-condicionado ou exaustão", "climatizacao.html"),
+]
+
+# Dúvidas gerais da home
+DUVIDAS_GERAIS = [
+    ("Quanto custa?", "Depende do equipamento, do local e do que precisa ser entregue. Com fotos e uma descrição curta pelo WhatsApp já dá para definir o escopo e enviar a proposta por escrito."),
+    ("Atende fora de Juiz de Fora?", "Sim, na região e em outras localidades sob consulta. Parte do trabalho, como cálculo e projeto, é feita a distância."),
+    ("Todo serviço tem ART?", "Laudos, projetos e responsabilidade técnica saem com ART registrada no CREA. Ela identifica quem responde pelo serviço."),
+    ("Não sei qual serviço eu preciso. Como faço?", "Descreva o problema ou mande a exigência que você recebeu. O engenheiro responde qual documento ou projeto resolve."),
 ]

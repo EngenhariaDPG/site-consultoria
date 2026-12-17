@@ -101,6 +101,13 @@
       </div>
     </section>
 
+    <!-- AUTO:confianca -->
+    <div class="confianca"><div class="caixa"><ul>
+      <li><strong>Direto com o engenheiro</strong>Sem intermediário</li>
+      <li><strong>CREA-MG 142398574-5</strong>Registro que você pode consultar</li>
+      <li><strong>ART registrada</strong>Responsável identificado</li>
+      <li><strong>Proposta por escrito</strong>Escopo, prazo e valor definidos</li>
+    </ul></div></div><!-- /AUTO:confianca -->
     <!-- ===================== SERVIÇOS ===================== -->
     <section class="secao" id="servicos">
       <div class="caixa">
@@ -205,6 +212,15 @@
       </div>
     </section>
 
+    <!-- AUTO:envio -->
+    <section class="faixa-envio">
+      <div class="caixa">
+        <div><h2>Para receber a proposta, mande</h2><p>Não tem tudo? Mande o que tiver.</p></div>
+        <ul><li>Planta de arquitetura</li><li>Uso dos ambientes e número de pessoas</li><li>Fase da obra</li><li>Sistema desejado, se já houver preferência</li></ul>
+        <a class="botao" href="https://wa.me/5532999042269" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </section>
+    <!-- /AUTO:envio -->
     <!-- ===================== NORMAS ===================== -->
     <section class="secao secao--escura" id="normas">
       <div class="caixa">
@@ -272,8 +288,22 @@
       </div>
     </section>
 
+    <!-- AUTO:duvidas -->
+    <section class="secao" id="duvidas">
+      <div class="caixa duvidas">
+        <h2 class="revela">Dúvidas frequentes</h2>
+        <div>
+          <details><summary>Em que fase devo contratar o projeto de climatização?</summary><p>Quanto antes, melhor: ainda na arquitetura, para reservar espaço para dutos, casa de máquinas e condensadoras sem quebrar nada depois.</p></details>
+          <details><summary>A DPG também instala?</summary><p>Não. A DPG projeta e documenta. Você recebe o projeto pronto para orçar com as instaladoras que preferir.</p></details>
+          <details><summary>Quem precisa de PMOC?</summary><p>Edifícios de uso público e coletivo com sistemas de climatização, conforme a Lei 13.589/2018.</p></details>
+          <p class="duvidas-fim">Ficou outra dúvida? <a class="elo" href="https://wa.me/5532999042269" target="_blank" rel="noopener">Pergunte ao engenheiro</a></p>
+        </div>
+      </div>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Em que fase devo contratar o projeto de climatização?", "acceptedAnswer": {"@type": "Answer", "text": "Quanto antes, melhor: ainda na arquitetura, para reservar espaço para dutos, casa de máquinas e condensadoras sem quebrar nada depois."}}, {"@type": "Question", "name": "A DPG também instala?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A DPG projeta e documenta. Você recebe o projeto pronto para orçar com as instaladoras que preferir."}}, {"@type": "Question", "name": "Quem precisa de PMOC?", "acceptedAnswer": {"@type": "Answer", "text": "Edifícios de uso público e coletivo com sistemas de climatização, conforme a Lei 13.589/2018."}}]}</script>
+    </section>
+    <!-- /AUTO:duvidas -->
     <!-- ===================== CADERNO TÉCNICO ===================== -->
-    <section class="secao" id="caderno">
+    <section class="secao secao--apoio" id="caderno">
       <div class="caixa">
         <div class="topo-secao revela">
           <h2>Caderno técnico</h2>
@@ -288,7 +318,7 @@
     </section>
 
     <!-- ===================== A OUTRA FRENTE DA DPG ===================== -->
-    <div class="caixa">
+    <div class="caixa" style="margin-top: var(--secao)">
       <a class="outra-frente" href="index.html#servicos">
         <div>
           <strong>Vai içar o chiller para a cobertura?</strong>
@@ -312,7 +342,7 @@
           <!-- O formulário não envia dados a servidor: monta a mensagem e abre o WhatsApp (ver script.js) -->
           <form class="formulario" id="formulario-contato" data-saudacao="Olá! Vim pela página de climatização do site da DPG e gostaria de uma proposta de projeto.">
             <label>Seu nome<input name="nome" autocomplete="name" required></label>
-            <label>Empresa<input name="empresa" autocomplete="organization"></label>
+            <label>Empresa (opcional)<input name="empresa" autocomplete="organization"></label>
             <label>Cidade / UF<input name="cidade" autocomplete="address-level2" required></label>
             <label>Tipo de projeto
               <select name="servico" required>
@@ -356,6 +386,12 @@
     </div>
   </footer>
 
+  <!-- AUTO:rapido -->
+  <div class="contato-rapido" data-assunto="Climatização e exaustão">
+    <a class="cr-zap" href="https://wa.me/5532999042269" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg><span class="so-largo">Falar no&nbsp;</span>WhatsApp</a>
+    <a class="cr-form" href="#contato">Pedir proposta</a>
+  </div>
+  <!-- /AUTO:rapido -->
   <script src="script.js"></script>
 </body>
 </html>
