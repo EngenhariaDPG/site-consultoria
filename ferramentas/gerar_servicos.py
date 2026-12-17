@@ -441,4 +441,73 @@ def cremalheira():
     return d.svg("", oculto=True)
 
 
-DESENHOS = {"serra": serra, "mesa": mesa, "torno": torno, "ponte": ponte, "linha_de_vida": linha_de_vida, "cremalheira": cremalheira}
+# ============================================================================= 7. PPCI / PSCIP: planta de segurança contra incêndio
+def incendio():
+    d = Desenho(1400, 700)
+    M = 30.0                                                           # 30 px = 1 m
+    X0, Y0, X1, Y1 = 50, 70, 1010, 550                                 # edificação de 32 x 16 m
+    # --- arquitetura em meio-tom
+    for a in ((X0, Y0, X1, Y0), (X0, Y0, X0, Y1), (X0, Y1, 400, Y1), (460, Y1, X1, Y1), (X1, Y0, X1, 190), (X1, 250, X1, Y1),
+              (710, Y0, 710, 150), (710, 205, 710, 290), (710, 290, 820, 290), (870, 290, X1, 290),         # escritório e depósito
+              (710, 390, 710, Y1), (710, 390, 770, 390), (820, 390, 860, 390), (860, 390, 860, Y1), (910, 390, X1, 390), (860, 390, 870, 390)):
+        d.linha(*a, "parede")
+    for x in (X0, 290, 530, 710, X1):
+        for y in (Y0, Y1): d.ret(x - 7, y - 7, 14, 14, "pilar")
+    # gôndolas da loja e mobiliário
+    for x in (120, 210, 300, 520, 610):
+        d.ret(x, 140, 34, 190, "mob"); d.linha(x + 17, 140, x + 17, 330, "mob")
+        for k in range(1, 5): d.linha(x, 140 + 38 * k, x + 34, 140 + 38 * k, "mob")
+    for x in (110, 190, 270): d.ret(x, 450, 50, 24, "mob"); d.circ(x + 25, 490, 8, "mob")
+    for x in (750, 840): d.ret(x, 100, 60, 30, "mob"); d.circ(x + 30, 144, 8, "mob")
+    for x in (722, 816): d.ret(x, 410, 36, 92, "mob")
+    # --- portas no sentido da saída
+    d.caminho("M400 550 V580 M400 580 A30 30 0 0 0 430 550 M460 550 V580 M460 580 A30 30 0 0 1 430 550", "azul")
+    d.caminho("M1010 190 H1040 M1040 190 A30 30 0 0 1 1010 220 M1010 250 H1040 M1040 250 A30 30 0 0 0 1010 220", "azul")
+    d.caminho("M710 205 H660 M660 205 A52 52 0 0 1 710 150", "fino"); d.caminho("M820 290 V335 M820 335 A48 48 0 0 0 870 290", "fino")
+    d.caminho("M770 390 V345 M770 345 A48 48 0 0 1 820 390", "fino"); d.caminho("M870 390 V350 M870 350 A40 40 0 0 1 910 390", "fino")
+    # --- rotas de fuga: as distâncias da planta e do quadro saem destes pontos
+    ROTAS = (((80, 100), (430, 100), (430, 540)), ((795, 496), (795, 340), (680, 340), (680, 540 - 120), (430, 420), (430, 540)), ((800, 220), (1000, 220)))
+    dist = [sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(r, r[1:])) / M for r in ROTAS]
+    for r in ROTAS:
+        d.frente.append('<path class="fluxo" stroke="#245BDB" stroke-width="3" d="M%s"/>' % " L".join("%d %d" % p for p in r))
+        d.circ(r[0][0], r[0][1], 5, "", d.frente, 'fill="#245BDB"')
+    d.seta(430, 572, 90, 15); d.seta(1032, 220, 0, 15)
+    # --- símbolos das medidas de segurança
+    def extintor(x, y):
+        d.poli([(x, y - 13), (x + 13, y + 9), (x - 13, y + 9)], "corpo azul"); d.texto(x, y + 6, "E", "t c", "middle")
+    def hidrante(x, y):
+        d.ret(x - 13, y - 13, 26, 26, "corpo azul"); d.texto(x, y + 5, "H", "t c", "middle")
+    def luminaria(x, y):
+        d.circ(x, y, 10, "corpo azul"); d.caminho("M%s %s l14 14 M%s %s l-14 14" % (n(x - 7), n(y - 7), n(x + 7), n(y - 7)), "azul")
+    def alarme(x, y):
+        d.circ(x, y, 11, "corpo azul"); d.texto(x, y + 5, "A", "t c", "middle")
+    def saida(x, y):
+        d.ret(x - 30, y - 10, 60, 20, "", d.frente, 'fill="#245BDB"'); d.frente.append('<text x="%d" y="%d" text-anchor="middle" style="font:700 12px Arial,sans-serif;fill:#fff">SAÍDA</text>' % (x, y + 4))
+    for p in ((72, 300), (480, 92), (690, 250), (736, 262), (980, 410)): extintor(*p)
+    hidrante(375, 528); hidrante(988, 270)
+    for p in ((200, 110), (430, 250), (600, 380), (860, 210), (200, 390)): luminaria(*p)
+    alarme(488, 526); alarme(988, 166)
+    saida(430, 606); saida(960, 190)
+    # alcance do hidrante: arco de 12 m, só para leitura da cobertura
+    d.bruto('<path class="cota" fill="none" stroke-dasharray="9 7" d="M%d 528 A290 290 0 0 1 %d 528"/>' % (375 - 290, 375 + 290), d.fundo)
+    # --- rede de hidrantes: reservatório, bomba e tubulação
+    d.ret(560, 600, 84, 60, "corpo azul"); d.caminho("M564 622 q10 -6 20 0 t20 0 t20 0 t16 0", "azul"); d.texto(602, 648, "RTI", "t c", "middle")
+    d.circ(700, 630, 17, "corpo azul"); d.poli([(692, 620), (712, 630), (692, 640)], "corpo azul")
+    d.caminho("M644 630 H683 M717 630 H1028 V270 H1001 M500 630 H560", "azul"); d.caminho("M760 630 V572 H375 V541", "azul")
+    d.texto(728, 654, "bomba de incêndio", "t p")
+    # --- ambientes, cotas e balões
+    for x, y, t, a in ((560, 100, "LOJA", "352 m²"), (766, 258, "ESCRITÓRIO", "73 m²"), (722, 522, "DEPÓSITO", "27 m²"), (884, 470, "COPA E WC", "27 m²")):
+        d.texto(x, y, t); d.texto(x, y + 16, a, "t p")
+    d.cota(X0, 36, X1, 36, "32,00"); d.cota(22, Y1, 22, Y0, "16,00")
+    maior = ("%.0f m" % max(dist))
+    quadro(d, "DADOS DO PROJETO", (("Área construída", "512 m²"), ("Ocupação", "Comercial"), ("Saídas", "2"), ("Maior percurso até a saída", maior)), ("Processo", "PSCIP"))
+    d.texto(QX, 246, "MEDIDAS DE SEGURANÇA")
+    for k, (f, t) in enumerate(((extintor, "Extintores"), (hidrante, "Hidrantes, bomba e reserva técnica"), (luminaria, "Iluminação de emergência"), (alarme, "Acionador e alarme"))):
+        f(QX + 14, 278 + 36 * k); d.texto(QX + 42, 282 + 36 * k, t, "t p")
+    d.frente.append('<path class="fluxo" stroke="#245BDB" stroke-width="3" d="M%d 422 h30"/>' % QX); d.texto(QX + 42, 426, "Rota de fuga", "t p")
+    d.ret(QX, 448, 30, 16, "", d.frente, 'fill="#245BDB"'); d.texto(QX + 42, 461, "Sinalização de saída", "t p")
+    carimbo(d, "PPCI · PLANTA BAIXA", ("TÉRREO", "ESC. 1:100"))
+    return d.svg("", oculto=True)
+
+
+DESENHOS = {"incendio": incendio, "serra": serra, "mesa": mesa, "torno": torno, "ponte": ponte, "linha_de_vida": linha_de_vida, "cremalheira": cremalheira}

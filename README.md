@@ -11,7 +11,7 @@ HTML, CSS e JavaScript puros, sem framework. As páginas de serviço são montad
 | Arquivo | O que é |
 | --- | --- |
 | `index.html` | Página inicial: capa com desenho técnico animado, serviços, resumo de climatização, entregas, normas, processo, responsável técnico, caderno e contato |
-| `plano-de-rigging.html`, `adequacao-de-maquinas.html`, `projetos-de-maquinas.html`, `laudos-de-maquinas.html`, `laudos-de-equipamentos.html`, `seguranca-do-trabalho.html`, `responsabilidade-tecnica.html` | Uma página por serviço. **Geradas**: não edite à mão |
+| `plano-de-rigging.html`, `adequacao-de-maquinas.html`, `projetos-de-maquinas.html`, `laudos-de-maquinas.html`, `laudos-de-equipamentos.html`, `seguranca-do-trabalho.html`, `ppci.html`, `responsabilidade-tecnica.html` | Uma página por serviço. **Geradas**: não edite à mão |
 | `servicos-realizados.html` | Serviços já executados, com fotos. **Gerada** |
 | `climatizacao.html` | Frente de HVAC completa: capa, serviços, entregas, normas, processo e contato |
 | `styles.css` | Folha de estilos, comentada e dividida em seções numeradas. Vale para todas as páginas |

@@ -70,7 +70,7 @@ def opcoes(escolhida=""):
     """Itens do campo 'Serviço' do formulário."""
     def op(t): return "                  <option%s>%s</option>\n" % (" selected" if t == escolhida else "", t)
     mec = [v["opcao"] for v in SERVICOS if "opcao" in v]
-    hvac = ["Climatização / ar-condicionado", "Ventilação / exaustão", "Água gelada", "Câmara fria / refrigeração", "Proteção contra incêndio", "Rede de gases", "PMOC / laudo de climatização"]
+    hvac = ["Climatização / ar-condicionado", "Ventilação / exaustão", "Água gelada", "Câmara fria / refrigeração", "Rede de gases", "PMOC / laudo de climatização"]
     return ('\n                <option value="">Selecione</option>\n                <optgroup label="Mecânica e segurança">\n' + "".join(map(op, mec))
             + '                </optgroup>\n                <optgroup label="Climatização e HVAC">\n' + "".join(map(op, hvac))
             + '                </optgroup>\n                <option>Outra demanda</option>\n              ')
@@ -101,7 +101,7 @@ def carrossel():
             </div>
             %s
           </div>
-        </article>''' % (" capa--escura" if v["escuro"] else "", k + 1, len(SERVICOS), v["nome"], titulo, v["texto"], v["arquivo"], "Ver " + v["nome"][0].lower() + v["nome"][1:] if len(v["nome"]) < 30 else "Ver o serviço", figura_capa(v))
+        </article>''' % (" capa--escura" if v["escuro"] else "", k + 1, len(SERVICOS), v["nome"], titulo, v["texto"], v["arquivo"], "Ver " + v["nome"][0].lower() + v["nome"][1:] if len(v["nome"]) < 30 and ":" not in v["nome"] and "(" not in v["nome"] else "Ver o serviço", figura_capa(v))
     return s + "\n      "
 
 

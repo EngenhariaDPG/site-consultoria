@@ -438,7 +438,7 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* 12. Rodapé em forma de carimbo de prancha ---------------------------------- */
 .rodape { padding-block: 40px 28px; font-size: .88rem; }
-.mapa { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 10px 24px; margin-bottom: 32px; }
+.mapa { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 24px; margin-bottom: 32px; }
 .mapa a { text-decoration: none; }
 .mapa a:hover { color: var(--azul); }
 .carimbo { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border: 2px solid var(--grafite); }
