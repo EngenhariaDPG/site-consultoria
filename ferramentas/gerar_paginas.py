@@ -20,6 +20,7 @@ import gerar_pranchas
 import gerar_rigging
 import gerar_servicos
 import conteudo as site
+from artigos import LISTA, TEXTOS
 from conteudo import DUVIDAS_GERAIS, EMPRESAS, NORMAS, REALIZADOS, SERVICOS, SITUACOES, TITULO_EMPRESAS
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -262,8 +263,25 @@ def empresas():
 
 
 # ============================================================================= páginas completas
-def pagina(arquivo, titulo, desc, miolo):
-    """Casca de uma página gerada (cabeçalho, miolo e rodapé)."""
+def dados_estruturados(d):
+    """Bloco JSON-LD lido pelos buscadores."""
+    return '\n  <script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False)
+
+
+def trilha(*itens):
+    """Trilha de navegação (BreadcrumbList). itens = (nome, caminho)."""
+    return dados_estruturados({"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": k + 1, "name": n, "item": URL + c} for k, (n, c) in enumerate((("Início", ""),) + itens)]})
+
+
+def imagem_social(arquivo):
+    """Imagem mostrada ao compartilhar o link (gerar_imagens_sociais.py cria uma por serviço)."""
+    img = "assets/social/%s.jpg" % Path(arquivo).stem
+    return img if (RAIZ / img).exists() else "assets/capa-social.png"
+
+
+def pagina(arquivo, titulo, desc, miolo, extra="", r="", tipo="website", social=None):
+    """Casca de uma página gerada (cabeçalho, miolo e rodapé). r = caminho até a raiz; extra = itens do <head>."""
     return '''<!doctype html>
 <!-- PÁGINA GERADA por ferramentas/gerar_paginas.py. Para mudar o texto, edite ferramentas/conteudo.py -->
 <html lang="pt-BR" class="sem-js">
@@ -274,15 +292,15 @@ def pagina(arquivo, titulo, desc, miolo):
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#111820">
   <link rel="canonical" href="{URL}{arquivo}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{tipo}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="{titulo} | DPG Engenharia Mecânica">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{URL}{arquivo}">
-  <meta property="og:image" content="{URL}assets/capa-social.png">
+  <meta property="og:image" content="{URL}{social}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{r}styles.css">{extra}
   <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -290,8 +308,8 @@ def pagina(arquivo, titulo, desc, miolo):
 
   <header class="cabecalho">
     <div class="caixa">
-      <a class="marca" href="index.html" aria-label="DPG Engenharia Mecânica — início">
-        <img src="assets/dpg-monograma.svg" alt="DPG" width="79" height="30">
+      <a class="marca" href="{r}index.html" aria-label="DPG Engenharia Mecânica — início">
+        <img src="{r}assets/dpg-monograma.svg" alt="DPG" width="79" height="30">
         <span><strong>Engenharia Mecânica</strong>Rigging, laudos e HVAC</span>
       </a>
       <button class="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -310,10 +328,10 @@ def pagina(arquivo, titulo, desc, miolo):
     </div>
   </footer>
 
-{rapido}<script src="script.js"></script>
+{rapido}<script src="{r}script.js"></script>
 </body>
 </html>
-'''.format(rapido=contato_rapido(arquivo), titulo=titulo, desc=desc, URL=URL, arquivo=arquivo, menu=menu("", arquivo), abas=abas("", arquivo), rodape=carimbo_rodape(""), miolo=miolo)
+'''.format(rapido=contato_rapido(arquivo), titulo=titulo, desc=desc, URL=URL, arquivo=arquivo, menu=menu(r, arquivo), abas=abas(r, arquivo), rodape=carimbo_rodape(r), r=r, tipo=tipo, extra=extra, social=social or imagem_social(arquivo), miolo=miolo)
 
 
 def pagina_servico(v):
@@ -331,7 +349,7 @@ def pagina_servico(v):
             <figcaption><strong>%s</strong><span>%s</span><small>%s Figura ilustrativa.</small></figcaption></figure>
         </div>''' % (" prancha--escura" if escura else "", " desenho--escuro" if escura else "", getattr(gerar_pranchas, f)(), t, tipo, leg)
     art = ""
-    if "artigo" in v:
+    if "artigo" in v and v["artigo"][0] in [a[0] for a in publicados()]:
         art = '''
         <div class="artigos leitura"><a href="blog/artigos/%s.html"><span>Caderno técnico: %s</span><strong>%s</strong><em>Ler artigo</em></a></div>''' % v["artigo"]
     obras = [o for o in OBRAS if o["tipo"] == v["aba"]]
@@ -427,7 +445,52 @@ def pagina_servico(v):
           </form>
         </div>
       </div>
-    </section>''' % (" capa--escura" if v["escuro"] else "", v["nome"], v["titulo"], v["texto"], figura_capa(v), confianca(), itens, quando, entrega, fig, faixa_envio(v), normas, etapas, art, sec_obras, duvidas(v["duvidas"]), ZAP, contato_extra(), opcoes(v["opcao"])))
+    </section>''' % (" capa--escura" if v["escuro"] else "", v["nome"], v["titulo"], v["texto"], figura_capa(v), confianca(), itens, quando, entrega, fig, faixa_envio(v), normas, etapas, art, sec_obras, duvidas(v["duvidas"]), ZAP, contato_extra(), opcoes(v["opcao"])),
+        extra=trilha((v["nome"], v["arquivo"])) + dados_estruturados({
+            "@type": "Service", "name": v["nome"], "description": v["seo_desc"], "url": URL + v["arquivo"], "serviceType": v["nome"],
+            "areaServed": [{"@type": "City", "name": "Juiz de Fora"}, {"@type": "State", "name": "Minas Gerais"}],
+            "provider": {"@type": "ProfessionalService", "name": "DPG Engenharia Mecânica", "url": URL, "telephone": "+55 32 99904-2269",
+                         "address": {"@type": "PostalAddress", "addressLocality": "Juiz de Fora", "addressRegion": "MG", "addressCountry": "BR"}}}))
+
+
+def publicados():
+    """Artigos que podem aparecer nesta geração."""
+    return [a for a in LISTA if PREVIA or not TEXTOS.get(a[0], {}).get("rascunho")]
+
+
+def lista_artigos(pre, limite=None):
+    s = "".join('\n          <a href="%sartigos/%s.html"><span>%s</span><strong>%s</strong><em>Ler artigo</em></a>' % ((pre,) + a) for a in publicados()[:limite])
+    if limite and len(publicados()) > limite:
+        s += '\n          <a href="%sindex.html"><span>Caderno técnico</span><strong>Ver todos os artigos</strong><em>Abrir</em></a>' % pre
+    return s + "\n        "
+
+
+def pagina_artigo(slug, assunto, titulo):
+    """Artigo do caderno técnico, com chamada para o serviço relacionado."""
+    a = TEXTOS[slug]; v = next(v for v in SERVICOS if v["arquivo"] == a["servico"]); arquivo = "blog/artigos/%s.html" % slug
+    return pagina(arquivo, titulo, a["desc"], '''
+    <section class="capa-interna">
+      <div class="diagonal" aria-hidden="true"></div>
+      <div class="caixa">
+        <p class="trilha"><a href="../../index.html">Início</a> / <a href="../index.html">Caderno técnico</a> / %s</p>
+        <h1>%s</h1>
+        <p>%s</p>
+      </div>
+    </section>
+    <section class="secao">
+      <div class="caixa">
+        <article class="texto">%s
+        <p class="ressalva">Material educativo geral. Não substitui avaliação técnica nem a consulta às normas vigentes.</p>
+        </article>
+        <div class="texto-fim">
+          <a class="botao" href="../../%s">Ver o serviço: %s</a>
+          <a class="botao botao--fio" href="../index.html">Todos os artigos</a>
+        </div>
+      </div>
+    </section>''' % (assunto, titulo, a["resumo"], a["corpo"], v["arquivo"], v["aba"]), r="../../", tipo="article", social=imagem_social(v["arquivo"]),
+        extra=trilha(("Caderno técnico", "blog/"), (titulo, arquivo)) + dados_estruturados({
+            "@type": "Article", "headline": titulo, "description": a["desc"], "inLanguage": "pt-BR", "mainEntityOfPage": URL + arquivo,
+            "author": {"@type": "Person", "name": "Denys Pinto Gonçalves", "jobTitle": "Engenheiro Mecânico"}, "publisher": {"@type": "Organization", "name": "DPG Engenharia Mecânica"}}))
 
 
 def pagina_realizados():
@@ -483,7 +546,15 @@ def main():
     </div></section>''' + situacoes())
     (RAIZ / "404.html").write_text(erro.replace("<head>\n", '<head>\n  <base href="%s">\n  <meta name="robots" content="noindex">\n' % URL, 1).replace('href="#conteudo"', 'href="404.html#conteudo"'), encoding="utf-8")
 
-    manuais = [RAIZ / "index.html", RAIZ / "climatizacao.html", RAIZ / "blog/index.html"] + sorted((RAIZ / "blog/artigos").glob("*.html"))
+    for a in LISTA:
+        if a[0] in TEXTOS:
+            destino = RAIZ / "blog/artigos" / (a[0] + ".html")
+            if a in publicados():
+                destino.write_text(pagina_artigo(*a), encoding="utf-8")
+            else:
+                destino.unlink(missing_ok=True)                        # rascunho não fica no site
+
+    manuais = [RAIZ / "index.html", RAIZ / "climatizacao.html", RAIZ / "blog/index.html"] + [RAIZ / "blog/artigos" / (a[0] + ".html") for a in LISTA if a[0] not in TEXTOS]
     for p in manuais:
         r = "../" * (len(p.relative_to(RAIZ).parts) - 1)
         html = p.read_text(encoding="utf-8")
@@ -492,13 +563,15 @@ def main():
         for antiga in URLS_ANTIGAS:                                    # canonical, og:url e dados estruturados
             html = html.replace(antiga, URL)
         html = trocar(html, "rapido", contato_rapido(atual))
+        if atual == "blog/index.html":
+            html = trocar(html, "artigos", lista_artigos(""))
         if atual in ("index.html", "climatizacao.html"):
             html = trocar(html, "contato-extra", contato_extra())
         if atual == "climatizacao.html":
             v = next(v for v in SERVICOS if v["arquivo"] == atual)
             html = trocar(html, "confianca", confianca()); html = trocar(html, "envio", faixa_envio(v)); html = trocar(html, "duvidas", duvidas(v["duvidas"]))
         if atual == "index.html":
-            html = trocar(html, "foto-rt", foto_rt()); html = trocar(html, "credito", credito()); html = trocar(html, "depoimentos", depoimentos())
+            html = trocar(html, "foto-rt", foto_rt()); html = trocar(html, "credito", credito()); html = trocar(html, "artigos", lista_artigos("blog/", 6)); html = trocar(html, "depoimentos", depoimentos())
             html = trocar(html, "confianca", confianca()); html = trocar(html, "situacoes", situacoes()); html = trocar(html, "duvidas", duvidas(DUVIDAS_GERAIS))
             html = trocar(html, "carrossel", carrossel()); html = trocar(html, "servicos", lista_servicos())
             html = trocar(html, "realizados", realizados_home()); html = trocar(html, "opcoes", opcoes()); html = trocar(html, "empresas", empresas())

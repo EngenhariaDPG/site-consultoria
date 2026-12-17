@@ -39,6 +39,10 @@ python3 ferramentas/gerar_paginas.py --previa   # idem, incluindo rascunhos (só
 
 **Dúvidas frequentes, "o que mandar" e "Qual é a sua situação?"** também ficam em `conteudo.py` (`duvidas`, `envie`, `SITUACOES` e `DUVIDAS_GERAIS`).
 
+**Artigos do caderno técnico:** `ferramentas/artigos.py` (ordem, textos e rascunhos).
+
+**Imagem ao compartilhar o link:** `python3 ferramentas/gerar_imagens_sociais.py` cria uma por serviço em `assets/social/` (precisa do pacote Playwright e do Google Chrome).
+
 **Logo de empresa atendida:** coloque o arquivo oficial em `assets/empresas/` e informe o nome dele em `EMPRESAS`.
 
 Em `index.html`, `climatizacao.html` e `blog/`, o que está entre `<!-- AUTO:... -->` e `<!-- /AUTO:... -->` é reescrito pelo script; o resto é editado à mão.
