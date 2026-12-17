@@ -137,6 +137,7 @@ SERVICOS = [
         "entrega": ["Conjunto e detalhamento", "Lista de materiais", "Memorial de cálculo", "ART do projeto"],
         "normas": [("ABNT NBR 8800", "Estruturas, bases e suportes"), ("ABNT NBR 8400", "Equipamentos de elevação"), ("ABNT NBR ISO 12100", "Segurança desde o projeto"), ("NR-12", "Requisitos para máquinas novas"), ("ISO 2768", "Desenhos de fabricação")],
         "figura": ("flange", "Desenho de fabricação", "Detalhamento em CAD", "Vistas, cortes, tolerâncias e notas para a peça sair certa da usinagem.", False),
+        "artigo": ("do-croqui-ao-desenho-de-fabricacao", "Projeto de máquinas", "Do croqui ao desenho que a oficina consegue fabricar"),
         "envie": ["O que a máquina ou a peça precisa fazer", "Carga, dimensões e espaço disponível", "Fotos, croqui ou a peça atual", "Quantidade a fabricar"],
         "duvidas": [
             ("Tenho só uma ideia ou um croqui. Serve?", "Serve. O projeto começa pela definição do que o equipamento precisa fazer, e o croqui já mostra espaço, carga e movimento."),
@@ -216,6 +217,7 @@ SERVICOS = [
         "quando": ["Há trabalho em telhado, fachada ou cobertura sem ponto de ancoragem", "A obra exige projeto e ART da linha de vida", "A licitação pede a documentação de máquinas e veículos", "O ponto existente não tem projeto nem identificação"],
         "entrega": ["Projeto cotado", "Memorial de cálculo", "Orientação de montagem e uso", "ART registrada"],
         "normas": [("NR-35", "Sistemas de ancoragem e trabalho em altura"), ("NR-18", "Canteiro de obras e andaimes suspensos"), ("ABNT NBR 16325", "Dispositivos de ancoragem"), ("ABNT NBR 16489", "Escolha do sistema e zona livre de queda"), ("ABNT NBR 8800", "Postes e suportes metálicos")],
+        "artigo": ("linha-de-vida-o-que-o-projeto-define", "Linha de vida", "Linha de vida: o que o projeto define antes da instalação"),
         "envie": ["Tipo de serviço em altura e quantas pessoas", "Altura e dimensões da área", "Fotos da cobertura, fachada ou estrutura", "Projeto estrutural, se houver"],
         "duvidas": [
             ("Posso prender o cinto em qualquer viga ou cano?", "Não. O ponto precisa suportar a força de uma queda, e isso só se sabe verificando a estrutura e a fixação."),
@@ -242,6 +244,7 @@ SERVICOS = [
         "quando": ["O CREA exige responsável técnico para a empresa", "O cliente só contrata com ART", "A frota cresceu e falta controle de inspeção", "A empresa quer entrar em licitações"],
         "entrega": ["ART de cargo ou função", "Plano de inspeções", "Relatório de cada visita", "ART por serviço, quando aplicável"],
         "normas": [("Lei 6.496/1977", "Base legal da ART"), ("Res. Confea 1.137", "Registro da responsabilidade"), ("NR-11", "Equipamentos de movimentação"), ("NR-18", "Equipamentos em obra"), ("ABNT NBR 16200", "Elevadores de cremalheira")],
+        "artigo": ("empresa-precisa-de-responsavel-tecnico", "RT", "Sua empresa precisa de responsável técnico no CREA?"),
         "envie": ["Atividade da empresa (CNAE)", "Equipamentos ou serviços que oferece", "Cidade de atuação", "Exigência recebida do CREA ou do cliente"],
         "duvidas": [
             ("O que o RT faz no dia a dia?", "Acompanha a parte técnica da empresa: inspeções programadas, procedimentos, apontamento de manutenção e emissão das ARTs dos serviços."),
@@ -270,6 +273,7 @@ SERVICOS = [
         "entrega": ["Plantas do PSCIP", "Memoriais e cálculos", "Lista de adequações", "ART registrada"],
         "normas": [("Decreto MG 47.998/2020", "Base do processo no Estado"), ("IT 01 CBMMG", "Enquadramento e tramitação"), ("IT 08 CBMMG", "Rotas de fuga e saídas"), ("IT 16 CBMMG", "Extintores"), ("IT 17 CBMMG", "Rede de hidrantes"), ("ABNT NBR 10898", "Iluminação de emergência"), ("ABNT NBR 17240", "Detecção e alarme")],
         "figura": ("escada", "Pressurização de escada", "Proteção contra incêndio", "A escada fica livre de fumaça enquanto o prédio é evacuado.", True),
+        "artigo": ("quando-o-predio-precisa-de-avcb", "PPCI", "Quando o prédio precisa de AVCB em Minas Gerais"),
         "envie": ["Uso e área do imóvel", "Planta de arquitetura, se houver", "AVCB ou projeto anterior", "Notificação do Corpo de Bombeiros, se houver"],
         "duvidas": [
             ("PPCI, PSCIP e AVCB são a mesma coisa?", "Não. PPCI é o nome mais comum do projeto contra incêndio, que em Minas Gerais se chama PSCIP. O AVCB é o documento que o Corpo de Bombeiros emite depois da vistoria."),
