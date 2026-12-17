@@ -61,6 +61,15 @@ python3 ferramentas/gerar_pranchas.py hvac climatizacao.html   # figuras da clim
   `ferramentas/desenho.py` é a pequena biblioteca comum (linhas, cotas com setas, balões, sólidos).
 - **Novo artigo:** copie um arquivo de `blog/artigos/`, troque título, descrição e texto, e acrescente o link em `blog/index.html`, no `index.html` ou `climatizacao.html` (seção "Caderno técnico") e no `sitemap.xml`.
 
+## Dados do site: e-mail, avaliações, foto, medição e domínio
+
+Ficam no início de `ferramentas/conteudo.py`. Vazio = não aparece. Depois de preencher, rode `gerar_paginas.py`.
+
+**Domínio próprio** (nesta ordem, para o site não sair do ar):
+1. No painel do domínio, aponte o DNS para o GitHub Pages (registros em https://docs.github.com/pages, "custom domain").
+2. Troque `URL` em `conteudo.py` e rode o gerador: ele atualiza os endereços e cria o `CNAME`.
+3. Publique e, em Settings > Pages, marque "Enforce HTTPS".
+
 ## Cuidados de conteúdo
 
 - Os desenhos e valores são ilustrativos; não representam cliente ou obra específica.

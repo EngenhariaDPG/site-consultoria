@@ -19,11 +19,13 @@ import gerar_hvac
 import gerar_pranchas
 import gerar_rigging
 import gerar_servicos
+import conteudo as site
 from conteudo import DUVIDAS_GERAIS, EMPRESAS, NORMAS, REALIZADOS, SERVICOS, SITUACOES, TITULO_EMPRESAS
 
 RAIZ = Path(__file__).resolve().parent.parent
-URL = "https://engenhariadpg.github.io/site-consultoria/"
+URL = site.URL
 PREVIA = "--previa" in sys.argv
+URLS_ANTIGAS = ("https://engenhariadpg.github.io/site-consultoria/",)   # ao trocar de domínio, o antigo entra aqui
 ZAP = "https://wa.me/5532999042269"
 
 DESENHOS = dict(gerar_servicos.DESENHOS)
@@ -60,10 +62,10 @@ def carimbo_rodape(r):
       <div class="carimbo">
         <div><img src="%sassets/dpg-assinatura.svg" alt="DPG Engenharia Mecânica" width="240" height="120"></div>
         <div><dl><dt>Responsável técnico</dt><dd>Denys Pinto Gonçalves</dd><dt>Registro</dt><dd>CREA-MG 142398574-5</dd></dl></div>
-        <div><dl><dt>Contato</dt><dd><a href="%s" target="_blank" rel="noopener">(32) 99904-2269</a></dd><dt>Base</dt><dd>Juiz de Fora, MG</dd></dl></div>
+        <div><dl><dt>Contato</dt><dd><a href="%s" target="_blank" rel="noopener">(32) 99904-2269</a></dd><dt>Base</dt><dd>Juiz de Fora, MG</dd>%s</dl></div>
         <div><dl><dt>Páginas</dt><dd><a href="%sservicos-realizados.html">Serviços realizados</a></dd><dd><a href="%sblog/index.html">Caderno técnico</a></dd></dl></div>
       </div>
-      ''' % (lista, r, ZAP, r, r)
+      ''' % (lista, r, ZAP, '<dt>E-mail</dt><dd><a href="mailto:%s">%s</a></dd>' % (site.EMAIL, site.EMAIL) if site.EMAIL else "", r, r)
 
 
 def opcoes(escolhida=""):
@@ -82,10 +84,45 @@ def contato_rapido(atual):
     v = next((v for v in SERVICOS if v["arquivo"] == atual), None)
     alvo = "#contato" if v or atual == "index.html" else None
     return '''
-  <div class="contato-rapido" data-assunto="%s">
+  <div class="contato-rapido" data-assunto="%s"%s>
     <a class="cr-zap" href="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg><span class="so-largo">Falar no&nbsp;</span>WhatsApp</a>%s
   </div>
-  ''' % (v["nome"] if v else "", ZAP, '\n    <a class="cr-form" href="%s">Pedir proposta</a>' % alvo if alvo else "")
+  ''' % (v["nome"] if v else "", ' data-medicao="%s"' % site.ANALYTICS if site.ANALYTICS else "", ZAP, '\n    <a class="cr-form" href="%s">Pedir proposta</a>' % alvo if alvo else "")
+
+
+def contato_extra():
+    """E-mail e avaliações, abaixo do telefone (só o que estiver preenchido em conteudo.py)."""
+    s = ""
+    if site.EMAIL:
+        s += '\n            <p class="contato-extra">Prefere e-mail? <a class="elo" href="mailto:%s">%s</a></p>' % (site.EMAIL, site.EMAIL)
+    if site.AVALIACOES:
+        s += '\n            <p class="contato-extra"><a class="elo" href="%s" target="_blank" rel="noopener">Ver avaliações no Google</a></p>' % site.AVALIACOES
+    return s + "\n            "
+
+
+def foto_rt():
+    """Foto da seção "Quem assina é quem calcula"."""
+    arq, alt = site.FOTO_RT or ("talha-eletrica.jpg", "Talha elétrica de ponte rolante com moitão e gancho")
+    return '<img src="assets/%s" alt="%s" width="1100" height="1375" loading="lazy">' % (arq, alt)
+
+
+def credito():
+    return "" if site.FOTO_RT else ' Foto: <a href="https://unsplash.com/photos/yellow-industrial-overhead-crane-with-hoist-and-cables-egFfN1PX_zM">Eric Stoynov / Unsplash</a>, não representa trabalho realizado pela DPG.'
+
+
+def depoimentos():
+    if not site.DEPOIMENTOS:
+        return ""
+    mais = '<p><a class="elo" href="%s" target="_blank" rel="noopener">Ver todas no Google</a></p>' % site.AVALIACOES if site.AVALIACOES else ""
+    return '''
+    <section class="secao" id="depoimentos">
+      <div class="caixa">
+        <div class="topo-secao revela"><h2>Quem já contratou</h2>%s</div>
+        <div class="depoimentos">%s
+        </div>
+      </div>
+    </section>
+    ''' % (mais, "".join("\n          <figure><blockquote>%s</blockquote><figcaption><strong>%s</strong>%s</figcaption></figure>" % d for d in site.DEPOIMENTOS))
 
 
 def confianca():
@@ -373,7 +410,7 @@ def pagina_servico(v):
             <h2 class="revela">Conte o que você precisa</h2>
             <p>Diga qual é o equipamento ou a obra, onde fica e o prazo. Com isso já dá para definir o escopo e devolver uma proposta.</p>
             <a class="zap" href="%s" target="_blank" rel="noopener">(32) 99904-2269</a>
-            <small>WhatsApp direto com o engenheiro.</small>
+            <small>WhatsApp direto com o engenheiro.</small>%s
           </div>
           <!-- Monta a mensagem e abre o WhatsApp; nada é enviado a servidor (ver script.js) -->
           <form class="formulario" id="formulario-contato" data-saudacao="Olá! Vim pelo site da DPG e gostaria de uma proposta.">
@@ -390,7 +427,7 @@ def pagina_servico(v):
           </form>
         </div>
       </div>
-    </section>''' % (" capa--escura" if v["escuro"] else "", v["nome"], v["titulo"], v["texto"], figura_capa(v), confianca(), itens, quando, entrega, fig, faixa_envio(v), normas, etapas, art, sec_obras, duvidas(v["duvidas"]), ZAP, opcoes(v["opcao"])))
+    </section>''' % (" capa--escura" if v["escuro"] else "", v["nome"], v["titulo"], v["texto"], figura_capa(v), confianca(), itens, quando, entrega, fig, faixa_envio(v), normas, etapas, art, sec_obras, duvidas(v["duvidas"]), ZAP, contato_extra(), opcoes(v["opcao"])))
 
 
 def pagina_realizados():
@@ -452,11 +489,16 @@ def main():
         html = p.read_text(encoding="utf-8")
         atual = str(p.relative_to(RAIZ))
         html = trocar(html, "menu", menu(r, atual)); html = trocar(html, "abas", abas(r, atual)); html = trocar(html, "rodape", carimbo_rodape(r))
+        for antiga in URLS_ANTIGAS:                                    # canonical, og:url e dados estruturados
+            html = html.replace(antiga, URL)
         html = trocar(html, "rapido", contato_rapido(atual))
+        if atual in ("index.html", "climatizacao.html"):
+            html = trocar(html, "contato-extra", contato_extra())
         if atual == "climatizacao.html":
             v = next(v for v in SERVICOS if v["arquivo"] == atual)
             html = trocar(html, "confianca", confianca()); html = trocar(html, "envio", faixa_envio(v)); html = trocar(html, "duvidas", duvidas(v["duvidas"]))
         if atual == "index.html":
+            html = trocar(html, "foto-rt", foto_rt()); html = trocar(html, "credito", credito()); html = trocar(html, "depoimentos", depoimentos())
             html = trocar(html, "confianca", confianca()); html = trocar(html, "situacoes", situacoes()); html = trocar(html, "duvidas", duvidas(DUVIDAS_GERAIS))
             html = trocar(html, "carrossel", carrossel()); html = trocar(html, "servicos", lista_servicos())
             html = trocar(html, "realizados", realizados_home()); html = trocar(html, "opcoes", opcoes()); html = trocar(html, "empresas", empresas())
@@ -467,6 +509,13 @@ def main():
         urls.remove("servicos-realizados.html")                        # página ainda sem conteúdo não vai para o Google
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join("  <url><loc>%s%s</loc></url>\n" % (URL, u) for u in urls) + "</urlset>\n", encoding="utf-8")
+    # Domínio próprio: o GitHub Pages lê o endereço do arquivo CNAME
+    dominio = URL.split("/")[2]
+    if dominio.endswith("github.io"):
+        (RAIZ / "CNAME").unlink(missing_ok=True)
+    else:
+        (RAIZ / "CNAME").write_text(dominio + "\n", encoding="utf-8")
+    (RAIZ / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % URL, encoding="utf-8")
     print("ok: %d páginas de serviço, %d serviços realizados%s" % (sum(not v.get("manual") for v in SERVICOS), len(OBRAS), " (PRÉVIA: não publique)" if PREVIA else ""))
 
 

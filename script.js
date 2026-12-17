@@ -11,6 +11,7 @@
      7. Carrossel de serviços (home)
      8. Filtro de serviços realizados
      9. Contato rápido (botão flutuante) e mensagem pronta do WhatsApp
+    10. Medição de visitas (Google Analytics), só com consentimento
    ========================================================================== */
 (function () {
   "use strict";
@@ -272,6 +273,42 @@
     window.addEventListener("scroll", mostrar, { passive: true });
     window.addEventListener("resize", mostrar);
     mostrar();
+  }
+
+  /* 10. Medição ------------------------------------------------------------- */
+  // Desligada enquanto ANALYTICS estiver vazio em ferramentas/conteudo.py. Ligada, nada é carregado
+  // do Google antes de o visitante aceitar. Eventos medidos: clique no WhatsApp e envio do formulário.
+  var codigo = rapido && rapido.dataset.medicao;
+  if (codigo) {
+    var lerEscolha = function () { try { return localStorage.getItem("dpg-cookies"); } catch (e) { return null; } };
+    var gravarEscolha = function (v) { try { localStorage.setItem("dpg-cookies", v); } catch (e) { /* navegação privada */ } };
+    var ligarMedicao = function () {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", codigo);
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(codigo);
+      document.head.appendChild(s);
+    };
+    var medir = function (evento) { if (window.gtag) window.gtag("event", evento, { servico: rapido.dataset.assunto || "geral" }); };
+    document.addEventListener("click", function (e) {
+      if (e.target.closest('a[href*="wa.me/"]')) medir("clique_whatsapp");
+    });
+    if (formulario) formulario.addEventListener("submit", function () { medir("envio_formulario"); });
+
+    if (lerEscolha() === "sim") ligarMedicao();
+    else if (lerEscolha() !== "nao") {
+      var aviso = document.createElement("section");
+      aviso.className = "cookies";
+      aviso.setAttribute("aria-label", "Aviso de cookies");
+      aviso.innerHTML = "Podemos usar cookies do Google Analytics para contar visitas e melhorar o site? Ele funciona igual se você recusar.<div><button type=\"button\">Recusar</button><button type=\"button\">Aceitar</button></div>";
+      var botoes = aviso.querySelectorAll("button");
+      botoes[0].addEventListener("click", function () { gravarEscolha("nao"); aviso.remove(); });
+      botoes[1].addEventListener("click", function () { gravarEscolha("sim"); aviso.remove(); ligarMedicao(); });
+      document.body.appendChild(aviso);
+    }
   }
 
   /* Ano corrente no rodapé */

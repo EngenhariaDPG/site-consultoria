@@ -482,6 +482,21 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 #retorno { grid-column: 1 / -1; min-height: 1.4em; font-size: .92rem; color: var(--azul-claro); }
 #retorno a { font-weight: 700; }
 
+.contato-texto .contato-extra { margin-top: 18px; color: var(--branco); }
+
+/* Depoimentos (só aparecem quando houver algum em conteudo.py) */
+.depoimentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 24px; }
+.depoimentos figure { padding-top: 22px; border-top: 2px solid var(--grafite); }
+.depoimentos blockquote { margin: 0 0 20px; font-size: 1.15rem; }
+.depoimentos figcaption { font-size: .9rem; color: var(--cinza); }
+.depoimentos figcaption strong { display: block; color: var(--grafite); }
+
+/* Aviso de cookies (só existe com o Analytics ligado) */
+.cookies { position: fixed; left: 24px; bottom: 24px; z-index: 60; max-width: 420px; padding: 20px; background: var(--branco); border: 2px solid var(--grafite); font-size: .92rem; }
+.cookies div { display: flex; gap: 10px; margin-top: 16px; }
+.cookies button { flex: 1; min-height: 44px; font: 700 .95rem var(--fonte); color: var(--grafite); background: none; border: 2px solid var(--grafite); cursor: pointer; }
+.cookies button:hover { background: var(--grafite); color: var(--branco); }
+
 /* 12. Rodapé em forma de carimbo de prancha ---------------------------------- */
 .rodape { padding-block: 40px 28px; font-size: .88rem; }
 .mapa { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 24px; margin-bottom: 32px; }
@@ -582,6 +597,7 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
   /* Barra fixa no rodapé da tela, ao alcance do polegar */
   .contato-rapido { left: 0; right: 0; bottom: 0; display: flex; background: var(--branco); border-top: 1px solid var(--linha); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 8px; }
   .contato-rapido a { flex: 1; min-height: 48px; padding: 0 10px; font-size: .95rem; box-shadow: none; }
+  .cookies { left: 12px; right: 12px; bottom: 12px; max-width: none; }
   .contato-rapido .so-largo { display: none; }
   .contato-rapido .cr-form { display: flex; background: none; color: var(--grafite); border: 2px solid var(--grafite); }
   .pontos { gap: 4px; }
@@ -596,6 +612,6 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
   .js .capa-texto > *, .js .revela, .js .desenho .tarde { opacity: 1; transform: none; }
 }
 @media print {
-  .cabecalho, .abas, .controles, .contato-rapido, .faixa-envio .botao, .formulario, .diagonal { display: none; }
+  .cabecalho, .abas, .controles, .contato-rapido, .cookies, .faixa-envio .botao, .formulario, .diagonal { display: none; }
   .secao--escura, .capa-interna, .capa--escura { background: none; color: #000; }
 }

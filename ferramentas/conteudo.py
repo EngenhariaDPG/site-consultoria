@@ -8,6 +8,22 @@ REALIZADOS  serviços já executados (página servicos-realizados.html).
 EMPRESAS    empresas atendidas, com ou sem logo (faixa na home).
 """
 
+# ---------------------------------------------------------------------------------------------------------------
+# DADOS DO SITE. O que estiver vazio ("" ou []) simplesmente não aparece.
+#   URL          endereço público, com barra no fim. Com domínio próprio (ex.: "https://dpgengenharia.com.br/") o
+#                gerador cria o arquivo CNAME. Só troque depois de apontar o DNS para o GitHub Pages (ver README).
+#   EMAIL        e-mail comercial: aparece no contato e no rodapé.
+#   AVALIACOES   link do perfil no Google Meu Negócio.
+#   ANALYTICS    código do Google Analytics ("G-XXXXXXXXXX"). Só carrega se o visitante aceitar o aviso de cookies.
+#   FOTO_RT      ("arquivo em assets/", "descrição"): foto do engenheiro na home, no lugar da foto de banco de imagens.
+#   DEPOIMENTOS  [("texto", "nome", "cargo e empresa")]: só depoimento real e autorizado.
+URL = "https://engenhariadpg.github.io/site-consultoria/"
+EMAIL = ""
+AVALIACOES = ""
+ANALYTICS = ""
+FOTO_RT = ()
+DEPOIMENTOS = []
+
 # Descrição de cada norma citada. As páginas só usam a chave; o texto vem daqui.
 NORMAS = {
     "NR-11": "Transporte, movimentação, armazenagem e manuseio de materiais",
