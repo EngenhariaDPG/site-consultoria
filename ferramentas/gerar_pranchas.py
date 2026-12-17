@@ -1,9 +1,9 @@
 """
-Gera as figuras técnicas da seção "Entregas" dos dois sites (três por site).
+Gera as figuras técnicas da seção "Entregas" das duas páginas (três por página).
 Todas são ilustrações originais com valores de exemplo.
 
 Uso:  python3 gerar_pranchas.py consultoria caminho/index.html
-      python3 gerar_pranchas.py hvac        caminho/index.html
+      python3 gerar_pranchas.py hvac        caminho/climatizacao.html
 """
 import math
 import sys

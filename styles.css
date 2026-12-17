@@ -1,17 +1,15 @@
 /* ==========================================================================
    DPG Engenharia Mecânica — folha de estilos compartilhada
    --------------------------------------------------------------------------
-   Este arquivo é IDÊNTICO nos dois sites (site-consultoria e site-hvac).
-   O que muda entre eles é o atributo data-site no <body>:
-     data-site="consultoria"  -> capa clara, "papel de prancha"
-     data-site="hvac"         -> capa escura, "model space" de CAD
+   Vale para o site inteiro. A classe capa--escura troca a capa clara ("papel de
+   prancha") pela escura ("model space" de CAD).
 
    Índice
      1. Tokens da marca (cores, tipografia, medidas)
      2. Base e utilitários
      3. Cabeçalho e navegação
      4. Capa (hero) e desenho técnico animado
-     5. Serviços
+     5. Serviços (e resumo de climatização na home)
      6. Pranchas (figuras técnicas)
      7. Normas
      8. Processo
@@ -42,12 +40,13 @@
   --margem: clamp(20px, 4.5vw, 56px);     /* respiro lateral */
   --secao: clamp(72px, 10vw, 136px);      /* respiro vertical entre seções */
   --cabecalho: 72px;                      /* altura do cabeçalho fixo */
+  --abas: 46px;                           /* altura da faixa de abas (serviços) */
   --curva: cubic-bezier(.2, .7, .2, 1);   /* curva padrão das transições */
 }
 
 /* 2. Base e utilitários ---------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecalho) + 16px); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecalho) + var(--abas) + 16px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--fonte);
@@ -99,8 +98,8 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .botao:hover { background: var(--grafite); border-color: var(--grafite); }
 .botao--fio { background: transparent; color: inherit; border-color: currentColor; }
 .botao--fio:hover { background: var(--grafite); color: var(--branco); border-color: var(--grafite); }
-.secao--escura .botao:hover, [data-site="hvac"] .capa .botao:hover { background: var(--branco); color: var(--grafite); border-color: var(--branco); }
-[data-site="hvac"] .capa .botao--fio:hover { background: var(--branco); color: var(--grafite); border-color: var(--branco); }
+.secao--escura .botao:hover, .capa--escura .botao:hover { background: var(--branco); color: var(--grafite); border-color: var(--branco); }
+.capa--escura .botao--fio:hover { background: var(--branco); color: var(--grafite); border-color: var(--branco); }
 
 /* Link de texto com fio que cresce no hover */
 .elo { font-weight: 700; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 4px; transition: background-size .3s var(--curva), color .2s; }
@@ -125,7 +124,7 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .menu { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
 .menu a { font-size: .95rem; text-decoration: none; }
 .menu a:not(.botao) { padding-block: 6px; background: linear-gradient(var(--azul), var(--azul)) 0 100% / 0 2px no-repeat; transition: background-size .3s var(--curva); }
-.menu a:not(.botao):hover { background-size: 100% 2px; }
+.menu a:not(.botao):hover, .menu a[aria-current="page"] { background-size: 100% 2px; }
 .menu .botao { min-height: 42px; padding-inline: 18px; font-size: .92rem; }
 
 /* Botão do menu (aparece só no celular) */
@@ -133,6 +132,14 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .abre-menu span { display: block; width: 24px; height: 2px; margin: 6px auto; background: var(--grafite); transition: transform .3s var(--curva); }
 .abre-menu[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .abre-menu[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* Faixa de abas: uma por serviço, fixa abaixo do cabeçalho. Rola de lado se não couber. */
+.abas { position: sticky; top: var(--cabecalho); z-index: 40; background: var(--grafite); color: #C9D1DB; }
+.abas .caixa { display: flex; justify-content: space-between; gap: clamp(14px, 1.8vw, 26px); overflow-x: auto; scrollbar-width: none; }
+.abas .caixa::-webkit-scrollbar { display: none; }
+.abas a { flex: none; display: flex; align-items: center; height: var(--abas); font-size: .88rem; white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; border-top: 3px solid transparent; transition: color .2s, border-color .2s; }
+.abas a:hover { color: var(--branco); border-bottom-color: #55606E; }
+.abas a[aria-current="page"] { color: var(--branco); font-weight: 700; border-bottom-color: var(--azul-claro); }
 
 /* 4. Capa (hero) ------------------------------------------------------------
    A capa é uma "prancha": malha de fundo + desenho técnico que se traça.   */
@@ -146,8 +153,8 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
   -webkit-mask-image: linear-gradient(100deg, transparent 18%, #000 60%);
           mask-image: linear-gradient(100deg, transparent 18%, #000 60%);
 }
-[data-site="hvac"] .capa { background-color: var(--grafite); color: var(--branco); }
-[data-site="hvac"] .capa::before {
+.capa--escura { background-color: var(--grafite); color: var(--branco); }
+.capa--escura::before {
   background-image:
     linear-gradient(rgba(127, 162, 242, .09) 1px, transparent 1px),
     linear-gradient(90deg, rgba(127, 162, 242, .09) 1px, transparent 1px);
@@ -156,20 +163,46 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .capa .caixa { position: relative; padding-block: clamp(40px, 5.5vw, 72px) clamp(32px, 4vw, 56px); }
 /* Linha de cima: título à esquerda, texto e botões à direita */
 .capa-texto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(24px, 5vw, 72px); align-items: end; }
-.capa h1 { grid-row: 1 / span 2; font-size: clamp(2.6rem, 6vw, 5.2rem); letter-spacing: -0.045em; line-height: .96; }
+.capa h1, .capa h2 { grid-row: 1 / span 2; font-size: clamp(2.6rem, 6vw, 5.2rem); letter-spacing: -0.045em; line-height: .96; }
 .capa-texto p { max-width: 34em; font-size: clamp(1.02rem, 1.3vw, 1.18rem); color: var(--cinza); }
-[data-site="hvac"] .capa-texto p { color: #B6BFCB; }
+.capa--escura .capa-texto p { color: #B6BFCB; }
 .capa-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 /* O desenho ocupa toda a largura, logo abaixo do texto */
 .capa .desenho { margin-top: clamp(28px, 4vw, 52px); }
 .capa-rt { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: .9rem; color: var(--cinza); }
-[data-site="hvac"] .capa-rt { border-color: var(--linha-escura); color: #97A2B0; }
+.capa--escura .capa-rt { border-color: var(--linha-escura); color: #97A2B0; }
 
 /* Entrada do texto da capa: uma única sequência ao carregar a página */
 .js .capa-texto > * { opacity: 0; transform: translateY(18px); animation: sobe .9s var(--curva) forwards; }
 .js .capa-texto > :nth-child(2) { animation-delay: .12s; }
 .js .capa-texto > :nth-child(3) { animation-delay: .24s; }
 @keyframes sobe { to { opacity: 1; transform: none; } }
+
+/* Carrossel da home: rolagem nativa com encaixe; cada slide é uma capa completa */
+.carrossel { position: relative; background: var(--apoio); }
+.trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.trilho::-webkit-scrollbar { display: none; }
+.trilho:focus-visible { outline-offset: -3px; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide .caixa { padding-bottom: 84px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.slide h1, .slide h2 { font-size: clamp(2.3rem, 4.7vw, 4.1rem); }
+.controles { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; align-items: center; gap: 8px; color: var(--grafite); pointer-events: none; transition: color .3s; }
+.carrossel.escuro .controles { color: var(--branco); }
+.controles button { pointer-events: auto; height: 44px; padding: 0; font: 700 1.1rem/1 var(--fonte); color: inherit; background: none; border: 0; cursor: pointer; }
+.controles > button { width: 44px; border: 1px solid currentColor; }
+.controles > button:hover { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.pontos { display: flex; flex: 1; gap: 6px; max-width: 520px; margin-right: auto; }
+.pontos button { flex: 1; position: relative; }
+.pontos button::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 3px; background: currentColor; opacity: .25; transition: opacity .3s; }
+.pontos button:hover::before { opacity: .6; }
+.pontos button[aria-current="true"]::before { opacity: 1; background: var(--azul); }
+.carrossel.escuro .pontos button[aria-current="true"]::before { background: var(--azul-claro); }
+.pausa::before { content: "❚❚"; font-size: .7rem; letter-spacing: -.05em; }
+.pausa.parado::before { content: "▶"; font-size: .85rem; }
+.sem-js .controles { display: none; }
+.trilha--capa { margin-bottom: 22px; color: var(--cinza); }
+.capa--escura .trilha--capa { color: #97A2B0; }
+.trilha--capa a:hover { color: var(--azul); }
 
 /* Grafismo diagonal do manual (pág. 10): faixa azul que desce ao carregar */
 .diagonal { position: absolute; top: -10%; right: clamp(-10px, 3vw, 64px); width: clamp(22px, 3.4vw, 54px); height: 120%; background: var(--azul); transform: skewX(13deg); transform-origin: top; pointer-events: none; }
@@ -239,10 +272,26 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .servico:hover { padding-left: 28px; background: linear-gradient(90deg, var(--apoio), transparent 70%); }
 .servico:hover::before { transform: skewX(-13deg) scaleY(1); }
 .servico h3 { grid-column: 1 / span 4; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.servico h3 a { text-decoration: none; }
+.servico h3 a::after { content: ""; position: absolute; inset: 0; }   /* a linha inteira é clicável */
+.servico:hover h3 a { color: var(--azul); }
+.servicos--escopo .servico p { grid-column: 6 / span 7; }
 .servico p { grid-column: 5 / span 5; color: var(--cinza); }
 .servico ul { grid-column: 10 / span 3; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .servico li { padding: 3px 9px; border: 1px solid var(--linha); font-size: .78rem; font-weight: 700; white-space: nowrap; background: var(--branco); }
 .nota { margin-top: 28px; max-width: 62em; font-size: .9rem; color: var(--cinza); }
+
+/* Resumo de climatização na home: desenho + grade de sistemas (7 links + 1 destaque) */
+.secao--escura .nota { color: #AEB7C2; }
+.sistemas { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(28px, 4vw, 52px); border-top: 1px solid var(--linha-escura); border-left: 1px solid var(--linha-escura); }
+.sistemas li { border-right: 1px solid var(--linha-escura); border-bottom: 1px solid var(--linha-escura); }
+.sistemas a { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; height: 100%; padding: 22px 20px; text-decoration: none; transition: background .25s; }
+.sistemas a:hover { background: rgba(127, 162, 242, .12); }
+.sistemas strong { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+.sistemas span { font-size: .9rem; color: #AEB7C2; }
+.sistemas-todos a { background: var(--azul); }
+.sistemas-todos a:hover { background: var(--branco); color: var(--grafite); }
+.sistemas-todos span { color: inherit; }
 
 /* 6. Pranchas ---------------------------------------------------------------
    Cada figura técnica fica numa moldura com legenda, como uma prancha.     */
@@ -259,6 +308,34 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .prancha--escura figcaption span { color: #97A2B0; }
 .prancha figcaption small { grid-column: 1 / -1; font-size: .82rem; color: var(--cinza); }
 .prancha--escura figcaption small { color: #97A2B0; }
+
+.pranchas--unica { margin-top: clamp(40px, 6vw, 72px); }
+.pranchas--unica svg { max-height: 560px; }
+
+/* Páginas de serviço: "Quando contratar" e "O que você recebe" lado a lado */
+.duas-listas { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 88px); }
+.duas-listas h2 { margin-bottom: 28px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.duas-listas ul { border-top: 2px solid var(--grafite); }
+.duas-listas li { padding: 16px 0; border-bottom: 1px solid var(--linha); }
+.duas-listas div:last-child li { font-weight: 700; }
+.leitura { margin-top: clamp(48px, 7vw, 88px); }
+
+/* Serviços realizados: cartões com fotos (várias fotos rolam de lado) e filtro por tipo */
+.realizados { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px 24px; }
+.realizado[hidden] { display: none; }
+.realizado-fotos { display: flex; aspect-ratio: 4 / 3; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--grafite); }
+.realizado-fotos > img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.sem-foto { flex: 1; display: grid; place-content: center; justify-items: center; gap: 14px; color: #97A2B0; font-size: .88rem; }
+.sem-foto img { filter: invert(1); opacity: .8; }
+.realizado-texto { padding-top: 18px; }
+.realizado-texto span { font-size: .88rem; color: var(--cinza); }
+.realizado-texto h3 { margin: 6px 0 8px; }
+.realizado-texto p { color: var(--cinza); }
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.filtro button { min-height: 44px; padding: 0 18px; font: 700 .92rem var(--fonte); color: var(--grafite); background: none; border: 2px solid var(--linha); cursor: pointer; }
+.filtro button:hover { border-color: var(--grafite); }
+.filtro button[aria-pressed="true"] { background: var(--grafite); border-color: var(--grafite); color: var(--branco); }
+.vazio { max-width: 40em; font-size: 1.2rem; }
 
 /* 7. Normas ------------------------------------------------------------------ */
 .normas { width: 100%; border-collapse: collapse; }
@@ -281,7 +358,7 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 /* 9. Responsável técnico e clientes ------------------------------------------ */
 .rt { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; }
 .rt-foto { grid-column: 1 / span 5; position: relative; }
-.rt-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.rt-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .rt-foto::after { content: ""; position: absolute; right: 26px; top: -18px; bottom: -18px; width: 22px; background: var(--azul); transform: skewX(13deg); }
 .rt-texto { grid-column: 7 / span 6; }
 .rt-texto h2 { margin-bottom: 24px; }
@@ -291,11 +368,16 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .ficha div { padding: 14px 0; border-bottom: 1px solid var(--linha); }
 .ficha dt { font-size: .82rem; color: var(--cinza); }
 .ficha dd { font-weight: 700; }
-.clientes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: clamp(48px, 7vw, 88px); padding-top: 28px; border-top: 1px solid var(--linha); }
-.clientes li { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -0.02em; }
+.clientes-titulo { margin-top: clamp(48px, 7vw, 88px); padding-top: 28px; border-top: 1px solid var(--linha); font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--cinza); }
+.clientes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 24px; margin-top: 22px; }
+/* Logo ou nome ocupam a mesma altura, para os ramos ficarem alinhados */
+.clientes li { display: flex; flex-direction: column; }
+.clientes strong, .clientes img { height: 56px; }
+.clientes strong { display: flex; align-items: center; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.1; }
+.clientes img { width: auto; max-width: 170px; object-fit: contain; object-position: left center; }
 .clientes small { display: block; margin-top: 4px; font-size: .88rem; font-weight: 400; letter-spacing: 0; color: var(--cinza); }
 
-/* Faixa que liga um site ao outro (as duas frentes da DPG) */
+/* Faixa que leva da página de climatização aos serviços de rigging e laudos */
 .outra-frente { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: clamp(28px, 4vw, 48px); background: var(--azul); color: var(--branco); text-decoration: none; overflow: hidden; position: relative; }
 .outra-frente::after { content: ""; position: absolute; right: 12%; top: -20%; height: 140%; width: 46px; background: rgba(255, 255, 255, .16); transform: skewX(13deg); transition: right .6s var(--curva); }
 .outra-frente:hover::after { right: 4%; }
@@ -356,6 +438,9 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* 12. Rodapé em forma de carimbo de prancha ---------------------------------- */
 .rodape { padding-block: 40px 28px; font-size: .88rem; }
+.mapa { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 10px 24px; margin-bottom: 32px; }
+.mapa a { text-decoration: none; }
+.mapa a:hover { color: var(--azul); }
 .carimbo { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; border: 2px solid var(--grafite); }
 .carimbo > div { padding: 16px 18px; border-left: 1px solid var(--grafite); }
 .carimbo > div:first-child { border-left: 0; display: flex; align-items: center; }
@@ -372,18 +457,30 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 .js .revela { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--curva), transform .8s var(--curva); }
 .js .revela.visivel { opacity: 1; transform: none; }
 
+/* Notebooks menores: menu em uma linha só (a descrição ao lado do logo sai para abrir espaço) */
+.menu a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1180px) {
+  .marca span { display: none; }
+  .menu { gap: 18px; }
+}
+
 /* Telas médias e celulares ----------------------------------------------------- */
 @media (max-width: 960px) {
   .topo-secao h2, .topo-secao p { grid-column: 1 / -1; }
   .capa-texto { grid-template-columns: 1fr; row-gap: 22px; }
-  .capa h1 { grid-row: auto; }
+  .capa h1, .capa h2 { grid-row: auto; }
   .diagonal { opacity: .9; }
   .servico h3, .servico p, .servico ul { grid-column: 1 / -1; justify-content: flex-start; }
   .prancha { grid-column: 1 / -1; }
   .etapas { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .sistemas { grid-template-columns: repeat(2, 1fr); }
   .rt-foto { grid-column: 1 / -1; max-width: 460px; }
   .rt-texto, .contato-texto, .formulario { grid-column: 1 / -1; }
-  .outra-frente { grid-template-columns: 1fr; }
+  .outra-frente, .duas-listas { grid-template-columns: 1fr; }
+  .mapa { grid-template-columns: 1fr 1fr; }
+  .servicos--escopo .servico p { grid-column: 1 / -1; }
+  .abas { position: static; }
+  html { scroll-padding-top: calc(var(--cabecalho) + 16px); }
   .outra-frente b { justify-self: start; }
   .artigos span, .artigos strong, .artigos em { grid-column: 1 / -1; justify-self: start; }
   .artigos a { row-gap: 6px; }
@@ -411,7 +508,7 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .marca span { display: none; }
-  .etapas, .ficha, .clientes, .formulario { grid-template-columns: 1fr; }
+  .etapas, .ficha, .clientes, .formulario, .mapa { grid-template-columns: 1fr; }
   .carimbo { grid-template-columns: 1fr; }
   .carimbo > div { border-left: 0; border-top: 1px solid var(--grafite); }
   .carimbo > div:first-child { border-top: 0; }
@@ -421,6 +518,13 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
   .capa .desenho svg { width: 900px; max-width: none; }
   .prancha--larga .desenho svg { width: 820px; max-width: none; }
   .capa .desenho::after, .prancha--larga .desenho::after { content: "Arraste para ver a prancha inteira"; display: block; position: sticky; left: 0; margin-top: 8px; font-size: .78rem; color: var(--fino); }
+  /* No carrossel o desenho aparece inteiro, sem a coluna de dados e sem anotações: o detalhe fica na página do serviço */
+  .slide .desenho { overflow: hidden; }
+  .slide .desenho svg { width: 131%; max-width: none; }
+  .slide .desenho .t { display: none; }
+  .slide .desenho::after { content: none; }
+  .capa-acoes { margin-top: 8px; }
+  .pontos { gap: 4px; }
   .prancha .desenho .t { font-size: 15px; }   /* anotações maiores no celular para manter a leitura */
   .prancha .desenho .t.p { font-size: 13px; }
 }
@@ -432,6 +536,6 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
   .js .capa-texto > *, .js .revela, .js .desenho .tarde { opacity: 1; transform: none; }
 }
 @media print {
-  .cabecalho, .formulario, .diagonal { display: none; }
-  .secao--escura, .capa-interna, [data-site="hvac"] .capa { background: none; color: #000; }
+  .cabecalho, .abas, .controles, .formulario, .diagonal { display: none; }
+  .secao--escura, .capa-interna, .capa--escura { background: none; color: #000; }
 }

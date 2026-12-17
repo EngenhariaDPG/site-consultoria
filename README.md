@@ -1,42 +1,63 @@
-# DPG Engenharia Mecânica — Consultoria
+# DPG Engenharia Mecânica — site principal
 
-Site estático da frente de **rigging, laudos, adequação a normas de segurança, projetos mecânicos e responsabilidade técnica** da DPG Engenharia Mecânica (Eng. Denys Pinto Gonçalves, CREA-MG 142398574-5, Juiz de Fora/MG).
+Site estático com as duas frentes da DPG: **rigging, laudos, adequação a normas, projetos mecânicos e RT** (`index.html`) e **climatização, exaustão, água gelada, refrigeração, gases e incêndio** (`climatizacao.html`, conteúdo que antes ficava no repositório site-hvac). Responsável técnico: Eng. Denys Pinto Gonçalves, CREA-MG 142398574-5, Juiz de Fora/MG.
 
-Sem framework e sem etapa de build: HTML, CSS e JavaScript puros. Basta publicar a pasta (GitHub Pages, por exemplo).
+No ar em: https://engenhariadpg.github.io/site-consultoria/
+
+HTML, CSS e JavaScript puros, sem framework. As páginas de serviço são montadas por um script Python (ver "Como alterar") e publicadas como arquivos prontos no GitHub Pages.
 
 ## Estrutura
 
 | Arquivo | O que é |
 | --- | --- |
-| `index.html` | Página inicial: capa com desenho técnico animado, serviços, entregas, normas, processo, responsável técnico, caderno e contato |
-| `styles.css` | Folha de estilos, comentada e dividida em seções numeradas. **Idêntica nos dois sites** (site-consultoria e site-hvac) |
-| `script.js` | Menu do celular, animação de traçado dos desenhos, formulário que abre o WhatsApp. **Idêntico nos dois sites** |
-| `assets/` | Logo oficial (`dpg-monograma.svg`, `dpg-assinatura.svg`), foto e imagem de compartilhamento (`capa-social.png`) |
+| `index.html` | Página inicial: capa com desenho técnico animado, serviços, resumo de climatização, entregas, normas, processo, responsável técnico, caderno e contato |
+| `plano-de-rigging.html`, `adequacao-de-maquinas.html`, `projetos-de-maquinas.html`, `laudos-de-maquinas.html`, `laudos-de-equipamentos.html`, `seguranca-do-trabalho.html`, `responsabilidade-tecnica.html` | Uma página por serviço. **Geradas**: não edite à mão |
+| `servicos-realizados.html` | Serviços já executados, com fotos. **Gerada** |
+| `climatizacao.html` | Frente de HVAC completa: capa, serviços, entregas, normas, processo e contato |
+| `styles.css` | Folha de estilos, comentada e dividida em seções numeradas. Vale para todas as páginas |
+| `script.js` | Menu do celular, animação de traçado dos desenhos, formulário que abre o WhatsApp. Vale para todas as páginas |
+| `assets/` | Logo oficial (`dpg-monograma.svg`, `dpg-assinatura.svg`), fotos e imagens de compartilhamento (`capa-social.png` e `capa-social-hvac.png`) |
 | `blog/` | Caderno técnico: índice e artigos |
-| `ferramentas/` | Scripts Python que geram os desenhos técnicos (SVG) embutidos no `index.html` |
+| `ferramentas/` | Scripts Python que geram os desenhos técnicos (SVG) embutidos nas páginas |
 
 ## Identidade visual
 
 Segue o Manual de Marca DPG (out/2026): preto `#000000`, grafite `#111820`, azul técnico `#245BDB`, branco e cinzas de apoio `#F2F4F7` / `#5B6470`; tipografia Arial; grafismo diagonal azul. As cores ficam em variáveis no topo do `styles.css` (`:root`). O logo é sempre o arquivo oficial, nunca redigitado.
 
-O atributo `data-site` no `<body>` define o tema: `consultoria` (capa clara) ou `hvac` (capa escura).
+A classe `capa--escura` troca a capa clara pela escura.
 
 ## Como alterar
 
-- **Textos, serviços e normas:** direto no `index.html`. Cada seção tem um comentário de abertura.
-- **Número do WhatsApp:** variável `WHATSAPP` no topo do `script.js` e links `wa.me` no HTML.
-- **Cores e espaçamentos:** variáveis em `:root`, no início do `styles.css`.
-- **Desenhos técnicos:** são SVG gerados por código. No `index.html` cada um fica entre os marcadores `<!-- DESENHO:nome -->` e `<!-- /DESENHO:nome -->`. Para mudar um desenho, edite o script e rode de novo na raiz do repositório:
+**Textos das páginas de serviço, abas, carrossel e serviços realizados** ficam num só lugar: `ferramentas/conteudo.py`. Depois de mudar:
 
 ```
-python3 ferramentas/gerar_rigging.py index.html          # desenho da capa
+python3 ferramentas/gerar_paginas.py            # gera as páginas e atualiza menu, abas, rodapé e sitemap em todo o site
+python3 ferramentas/gerar_paginas.py --previa   # idem, incluindo rascunhos (só para conferir, não publicar)
+```
+
+**Novo serviço realizado:** coloque as fotos em `assets/realizados/` e acrescente um item em `REALIZADOS`. Só publique obra, cliente e foto com autorização.
+
+**Logo de empresa atendida:** coloque o arquivo oficial em `assets/empresas/` e informe o nome dele em `EMPRESAS`.
+
+Em `index.html`, `climatizacao.html` e `blog/`, o que está entre `<!-- AUTO:... -->` e `<!-- /AUTO:... -->` é reescrito pelo script; o resto é editado à mão.
+
+
+- **Textos, serviços e normas:** direto no `index.html` ou no `climatizacao.html`. Cada seção tem um comentário de abertura.
+- **Número do WhatsApp:** variável `WHATSAPP` no topo do `script.js` e links `wa.me` no HTML.
+- **Menu, abas e rodapé:** funções no início de `ferramentas/gerar_paginas.py`.
+- **Desenhos das páginas de serviço:** `ferramentas/gerar_servicos.py`.
+- **Serviço de HVAC novo:** acrescente em `climatizacao.html` (com um `id`) e na grade `.sistemas` do `index.html`.
+- **Cores e espaçamentos:** variáveis em `:root`, no início do `styles.css`.
+- **Desenhos técnicos:** são SVG gerados por código. Na página, cada um fica entre os marcadores `<!-- DESENHO:nome -->` e `<!-- /DESENHO:nome -->`. Para mudar um desenho, edite o script e rode de novo na raiz do repositório:
+
+```
 python3 ferramentas/gerar_pranchas.py consultoria index.html   # figuras da seção "Entregas"
+python3 ferramentas/gerar_hvac.py climatizacao.html            # capa da climatização
+python3 ferramentas/gerar_pranchas.py hvac climatizacao.html   # figuras da climatização
 ```
 
   `ferramentas/desenho.py` é a pequena biblioteca comum (linhas, cotas com setas, balões, sólidos).
-- **Novo artigo:** copie um arquivo de `blog/`, troque título, descrição e texto, e acrescente o link em `blog/index.html`, no `index.html` (seção "Caderno técnico") e no `sitemap.xml`.
-
-Ao mudar `styles.css` ou `script.js`, copie o arquivo para o outro site para manter os dois iguais.
+- **Novo artigo:** copie um arquivo de `blog/artigos/`, troque título, descrição e texto, e acrescente o link em `blog/index.html`, no `index.html` ou `climatizacao.html` (seção "Caderno técnico") e no `sitemap.xml`.
 
 ## Cuidados de conteúdo
 
@@ -44,6 +65,7 @@ Ao mudar `styles.css` ou `script.js`, copie o arquivo para o outro site para man
 - Não publicar prazos, quantidade de projetos, certificações ou depoimentos que não possam ser comprovados.
 - As normas citadas devem ser conferidas na edição vigente antes de cada revisão do site.
 - Foto da talha: Eric Stoynov / Unsplash (uso livre, crédito no rodapé). Não representa trabalho da DPG.
+- Em climatização, a DPG projeta e documenta; instalação e fornecimento de equipamentos não são oferecidos.
 - O desenho do guindaste é original e genérico; não reproduz desenho de fabricante.
 
 ## Testar no computador

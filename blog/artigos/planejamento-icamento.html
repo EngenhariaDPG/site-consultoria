@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../styles.css">
   <script>document.documentElement.className = "js";</script>
 </head>
-<body data-site="consultoria">
+<body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- Cabeçalho (igual ao da página inicial, com caminhos relativos) -->
@@ -23,19 +23,33 @@
     <div class="caixa">
       <a class="marca" href="../../index.html" aria-label="DPG Engenharia Mecânica — início">
         <img src="../../assets/dpg-monograma.svg" alt="DPG" width="79" height="30">
-        <span><strong>Engenharia Mecânica</strong>Rigging, laudos e projetos</span>
+        <span><strong>Engenharia Mecânica</strong>Rigging, laudos e HVAC</span>
       </a>
       <button class="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-      <nav class="menu" id="menu" aria-label="Navegação principal">
+      <nav class="menu" id="menu" aria-label="Navegação principal"><!-- AUTO:menu -->
         <a href="../../index.html#servicos">Serviços</a>
-        <a href="../../index.html#pranchas">Entregas</a>
+        <a href="../../servicos-realizados.html">Serviços realizados</a>
         <a href="../../index.html#normas">Normas</a>
         <a href="../../index.html#sobre">Responsável técnico</a>
         <a href="../../blog/index.html">Caderno técnico</a>
         <a class="botao" href="../../index.html#contato">Pedir proposta</a>
-      </nav>
+      <!-- /AUTO:menu --></nav>
     </div>
   </header>
+  <!-- AUTO:abas -->
+  <nav class="abas" aria-label="Serviços">
+    <div class="caixa">
+      <a href="../../plano-de-rigging.html">Rigging</a>
+      <a href="../../adequacao-de-maquinas.html">Adequação NR-12</a>
+      <a href="../../projetos-de-maquinas.html">Projetos de máquinas</a>
+      <a href="../../laudos-de-maquinas.html">Laudos de máquinas</a>
+      <a href="../../laudos-de-equipamentos.html">Laudos de equipamentos</a>
+      <a href="../../seguranca-do-trabalho.html">Segurança do trabalho</a>
+      <a href="../../responsabilidade-tecnica.html">RT</a>
+      <a href="../../climatizacao.html">Climatização</a>
+    </div>
+  </nav>
+  <!-- /AUTO:abas -->
 
   <main id="conteudo">
     <section class="capa-interna">
@@ -73,12 +87,15 @@
   <!-- Rodapé em forma de carimbo -->
   <footer class="rodape">
     <div class="caixa">
+      <!-- AUTO:rodape -->
+      <ul class="mapa" aria-label="Todos os serviços"><li><a href="../../plano-de-rigging.html">Plano de rigging e içamento</a></li><li><a href="../../adequacao-de-maquinas.html">Adequação de máquinas à NR-12</a></li><li><a href="../../projetos-de-maquinas.html">Projetos de máquinas e componentes</a></li><li><a href="../../laudos-de-maquinas.html">Laudos de máquinas</a></li><li><a href="../../laudos-de-equipamentos.html">Laudos de equipamentos</a></li><li><a href="../../seguranca-do-trabalho.html">Engenharia para segurança do trabalho</a></li><li><a href="../../responsabilidade-tecnica.html">Responsabilidade técnica (RT)</a></li><li><a href="../../climatizacao.html">Climatização, exaustão e incêndio</a></li></ul>
       <div class="carimbo">
         <div><img src="../../assets/dpg-assinatura.svg" alt="DPG Engenharia Mecânica" width="240" height="120"></div>
         <div><dl><dt>Responsável técnico</dt><dd>Denys Pinto Gonçalves</dd><dt>Registro</dt><dd>CREA-MG 142398574-5</dd></dl></div>
         <div><dl><dt>Contato</dt><dd><a href="https://wa.me/5532999042269" target="_blank" rel="noopener">(32) 99904-2269</a></dd><dt>Base</dt><dd>Juiz de Fora, MG</dd></dl></div>
-        <div><dl><dt>Páginas</dt><dd><a href="../../index.html">Página inicial</a></dd><dt>Outra frente</dt><dd><a href="https://engenhariadpg.github.io/site-hvac/">DPG HVAC</a></dd></dl></div>
+        <div><dl><dt>Páginas</dt><dd><a href="../../servicos-realizados.html">Serviços realizados</a></dd><dd><a href="../../blog/index.html">Caderno técnico</a></dd></dl></div>
       </div>
+      <!-- /AUTO:rodape -->
       <div class="creditos">
         <p>© <span id="ano">2026</span> DPG Engenharia Mecânica. Conteúdo informativo, não substitui avaliação técnica específica.</p>
         <a href="#conteudo">Voltar ao topo</a>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DPG Engenharia Mecânica — script compartilhado (idêntico nos dois sites)
+   DPG Engenharia Mecânica — script do site (usado por todas as páginas)
    --------------------------------------------------------------------------
    Sem dependências e sem etapa de build. Blocos:
      1. Configuração (número do WhatsApp)
@@ -8,6 +8,8 @@
      4. Traçado dos desenhos técnicos (SVG)
      5. Revelação dos títulos ao rolar
      6. Formulário -> mensagem no WhatsApp
+     7. Carrossel de serviços (home)
+     8. Filtro de serviços realizados
    ========================================================================== */
 (function () {
   "use strict";
@@ -131,7 +133,7 @@
   /* 6. Formulário -> WhatsApp --------------------------------------------- */
   // O site não tem servidor: o formulário apenas monta uma mensagem e abre o
   // WhatsApp. Nenhum dado é armazenado. A saudação vem do atributo
-  // data-saudacao do <form>, para cada site ter a sua.
+  // data-saudacao do <form>, para cada página ter a sua.
   var formulario = document.getElementById("formulario-contato");
   if (formulario) {
     formulario.addEventListener("submit", function (evento) {
@@ -168,6 +170,84 @@
       }
     });
   }
+
+  /* 7. Carrossel de serviços ---------------------------------------------- */
+  // A rolagem é nativa (funciona com o dedo e sem este script). Aqui entram as setas, os
+  // marcadores e a troca automática, que para de vez quando o visitante assume o controle.
+  var TEMPO_SLIDE = 8000; // ms em cada slide
+  var carrossel = document.querySelector(".carrossel");
+  if (carrossel) {
+    var trilho = carrossel.querySelector(".trilho");
+    var slides = trilho.querySelectorAll(".slide");
+    var pontos = carrossel.querySelector(".pontos");
+    var pausa = carrossel.querySelector(".pausa");
+    var atual = 0, relogio = null, naTela = true, sobre = false, tocando = !menosMovimento;
+
+    var irPara = function (indice) {
+      indice = (indice + slides.length) % slides.length;
+      trilho.scrollTo({ left: indice * trilho.clientWidth, behavior: menosMovimento ? "auto" : "smooth" });
+    };
+    var marcar = function () { // destaca o marcador do slide visível
+      atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+      carrossel.classList.toggle("escuro", slides[atual].classList.contains("capa--escura"));
+      pontos.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", String(i === atual)); });
+      // Slide fora da tela não recebe foco pelo teclado
+      slides.forEach(function (s, i) { s.inert = i !== atual; });
+    };
+    var agendar = function () {
+      clearTimeout(relogio);
+      if (tocando && naTela && !sobre && !document.hidden) relogio = setTimeout(function () { irPara(atual + 1); agendar(); }, TEMPO_SLIDE);
+    };
+    var tocar = function (sim) {
+      tocando = sim;
+      pausa.classList.toggle("parado", !sim);
+      pausa.setAttribute("aria-label", sim ? "Pausar a troca automática" : "Retomar a troca automática");
+      agendar();
+    };
+
+    slides.forEach(function (slide, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", slide.getAttribute("aria-label"));
+      b.title = slide.getAttribute("aria-label").split(": ")[1];
+      b.addEventListener("click", function () { tocar(false); irPara(i); });
+      pontos.appendChild(b);
+    });
+    carrossel.querySelector(".seta-e").addEventListener("click", function () { tocar(false); irPara(atual - 1); });
+    carrossel.querySelector(".seta-d").addEventListener("click", function () { tocar(false); irPara(atual + 1); });
+    pausa.addEventListener("click", function () { tocar(!tocando); });
+    trilho.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); tocar(false); irPara(atual + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    trilho.addEventListener("scroll", marcar, { passive: true });
+    trilho.addEventListener("touchstart", function () { tocar(false); }, { passive: true });
+    window.addEventListener("resize", function () { trilho.scrollTo({ left: atual * trilho.clientWidth, behavior: "auto" }); });
+    carrossel.addEventListener("mouseenter", function () { sobre = true; agendar(); });
+    carrossel.addEventListener("mouseleave", function () { sobre = false; agendar(); });
+    carrossel.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) tocar(false); });
+    document.addEventListener("visibilitychange", agendar);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { naTela = e[0].isIntersecting; agendar(); }, { threshold: 0.4 }).observe(carrossel);
+    }
+    marcar();
+    tocar(tocando);
+  }
+
+  // Deixa a aba do serviço atual visível na faixa (no celular ela rola de lado)
+  var abaAtual = document.querySelector('.abas a[aria-current="page"]');
+  if (abaAtual) abaAtual.parentNode.scrollLeft = abaAtual.offsetLeft - 40;
+
+  /* 8. Filtro de serviços realizados --------------------------------------- */
+  var botoesFiltro = document.querySelectorAll(".filtro button");
+  botoesFiltro.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      botoesFiltro.forEach(function (b) { b.setAttribute("aria-pressed", String(b === botao)); });
+      document.querySelectorAll(".realizado").forEach(function (cartao) {
+        cartao.hidden = Boolean(botao.dataset.tipo) && cartao.dataset.tipo !== botao.dataset.tipo;
+      });
+    });
+  });
 
   /* Ano corrente no rodapé */
   var ano = document.getElementById("ano");
